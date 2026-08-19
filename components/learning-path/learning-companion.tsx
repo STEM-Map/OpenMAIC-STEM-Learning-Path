@@ -15,12 +15,12 @@ const greeting: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
   content:
-    '嗨，我是你的 STEM 探索伙伴。你可以问我当前节点哪里没懂、为什么要这样学，或者请我陪你完成一个小练习。',
+    '嗨，我是你的 STEM 探索伙伴。你可以问我当前技能目标为什么这样安排，或它与前后目标有什么关系。',
 };
 
 export function LearningCompanion({ path }: { path: FinalLearningPath }) {
   const [open, setOpen] = useState(false);
-  const [stageId, setStageId] = useState(path.stages[0]?.id ?? '');
+  const [stageId, setStageId] = useState(path.stages[0]?.stageId ?? '');
   const [messages, setMessages] = useState<ChatMessage[]>([greeting]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -160,8 +160,8 @@ export function LearningCompanion({ path }: { path: FinalLearningPath }) {
             className="w-full appearance-none rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 pr-9 text-sm text-slate-200 outline-none focus:border-teal-300/50"
           >
             {path.stages.map((stage, index) => (
-              <option key={stage.id} value={stage.id} className="bg-slate-900">
-                节点 {index + 1}：{stage.title}
+              <option key={stage.stageId} value={stage.stageId} className="bg-slate-900">
+                目标 {index + 1}：{stage.skillGoal}
               </option>
             ))}
           </select>
@@ -206,7 +206,7 @@ export function LearningCompanion({ path }: { path: FinalLearningPath }) {
               }
             }}
             rows={1}
-            placeholder="问问当前节点，或请同伴出一道小练习…"
+            placeholder="问问当前技能目标为什么这样安排…"
             className="max-h-28 min-h-9 flex-1 resize-none bg-transparent px-1 py-2 text-sm text-white outline-none placeholder:text-slate-500"
           />
           <button

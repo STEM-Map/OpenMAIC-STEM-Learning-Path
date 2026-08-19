@@ -1,0 +1,13 @@
+{
+  "learnerId": "case-a",
+  "age": 10,
+  "grade": "小学四年级",
+  "location": { "district": "徐汇区" },
+  "interests": ["机器人", "机械结构", "动手实验"],
+  "currentKnowledge": ["能按图搭建简单积木结构"],
+  "learningGoals": ["理解传感器与控制的基础", "完成一个会避障的小机器人"],
+  "preferredLearningModes": ["hands-on", "project-based"],
+  "weeklyTimeBudgetHours": 3,
+  "targetDurationWeeks": 6,
+  "constraints": ["线下活动优先在徐汇区", "需要年龄适宜的工具安全提示"]
+}

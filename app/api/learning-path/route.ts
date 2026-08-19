@@ -2,21 +2,15 @@ import { NextRequest } from 'next/server';
 import { callLLM } from '@/lib/ai/llm';
 import { apiError, apiSuccess } from '@/lib/server/api-response';
 import { resolveModelFromRequest } from '@/lib/server/resolve-model';
-import activityCatalog from '@/data/learning-path/activity-catalog.json';
 import {
-  attachResources,
-  attachGeneratedContents,
   buildCompletePathPrompt,
-  buildMissingContentPrompt,
   buildGeneratorPrompt,
   buildReviewerPrompt,
   buildRevisionPrompt,
+  finalLearningPathSchema,
   learnerProfileSchema,
-  generatedNodeContentSchema,
-  learningResourceSchema,
   parseModelJson,
   pathSchema,
-  type GeneratedNodeContent,
   type LearningPath,
 } from '@/lib/learning-path/workflow';
 
@@ -35,7 +29,6 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
     const profile = learnerProfileSchema.parse(body.profile);
-    const resources = learningResourceSchema.array().parse(body.resources ?? activityCatalog);
     const learningScience = body.mode === 'learning-science';
     const deepReview = body.reviewMode === 'deep';
     const { model, thinkingConfig } = await resolveModelFromRequest(request, body);
@@ -55,7 +48,6 @@ export async function POST(request: NextRequest) {
         )
       ).text;
 
-    let generatedContents: GeneratedNodeContent[] = [];
     let initialPath: LearningPath;
     if (deepReview) {
       initialPath = parseModelJson(
@@ -63,12 +55,10 @@ export async function POST(request: NextRequest) {
         pathSchema,
       );
     } else {
-      const complete = parseJsonObject(
+      initialPath = parseModelJson(
         await invoke(buildCompletePathPrompt(profile, learningScience)),
-      ) as { path?: unknown; contents?: unknown };
-      initialPath = pathSchema.parse(complete.path);
-      const parsedContents = generatedNodeContentSchema.array().safeParse(complete.contents);
-      generatedContents = parsedContents.success ? parsedContents.data : [];
+        pathSchema,
+      );
     }
     const reviews = deepReview
       ? await Promise.all(
@@ -84,34 +74,22 @@ export async function POST(request: NextRequest) {
           pathSchema,
         )
       : initialPath;
-    let finalPath = attachResources(v2, resources, profile);
-    finalPath.designPrinciples = learningScience
-      ? ['先备知识与渐隐支架', '主动练习与提取练习', '及时反馈与修订', '反思与迁移']
-      : ['依据学习目标与学习者画像组织阶段'];
-
-    finalPath = attachGeneratedContents(finalPath, generatedContents);
-    const missingStages = finalPath.stages.filter(
-      (stage) => stage.resources.length === 0 && !stage.generatedContent,
-    );
-    if (missingStages.length > 0) {
-      const rawContents = parseJsonObject(
-        await invoke(buildMissingContentPrompt(profile, missingStages)),
-      ) as { contents?: unknown };
-      const supplementalContents = generatedNodeContentSchema.array().parse(rawContents.contents);
-      finalPath = attachGeneratedContents(finalPath, supplementalContents);
-    }
+    const finalPath = finalLearningPathSchema.parse({
+      ...v2,
+      designPrinciples: learningScience
+        ? ['技能前置关系', '能力渐进与支架', '认知负担控制', '迁移导向']
+        : ['依据学习目标与学习者画像组织技能顺序'],
+    });
 
     return apiSuccess({
       finalPath,
       metadata: {
-        version: 2,
-        resourceCount: resources.length,
+        version: deepReview ? 2 : 1,
+        skillGoalCount: finalPath.stages.length,
         mode: learningScience ? 'learning-science' : 'baseline',
         hiddenReviewCount: reviews.length,
         reviewMode: deepReview ? 'deep' : 'fast',
-        resourceCatalog: body.resources ? 'request' : 'activity-catalog',
-        matchedNodeCount: finalPath.stages.filter((stage) => stage.resources.length > 0).length,
-        generatedNodeCount: finalPath.stages.filter((stage) => stage.generatedContent).length,
+        resourceAttachment: 'deferred-to-feature2',
       },
     });
   } catch (error) {

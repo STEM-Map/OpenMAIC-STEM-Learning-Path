@@ -1,0 +1,13 @@
+{
+  "learnerId": "case-b",
+  "age": 15,
+  "grade": "高中一年级",
+  "location": { "district": "浦东新区" },
+  "interests": ["人工智能", "数据科学", "Python"],
+  "currentKnowledge": ["Python 基础语法", "能读写 CSV", "了解函数"],
+  "learningGoals": ["理解监督学习工作流", "在 8 周内完成一个小型数据项目"],
+  "preferredLearningModes": ["video", "reading", "project-based"],
+  "weeklyTimeBudgetHours": 5,
+  "targetDurationWeeks": 8,
+  "constraints": ["主要在线完成", "项目必须有可展示成果"]
+}

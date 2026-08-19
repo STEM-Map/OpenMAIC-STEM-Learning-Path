@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SKILL_GOALS } from '../skill-goals';
 
 export const learningModeSchema = z.enum([
   'hands-on',
@@ -55,44 +56,61 @@ export const stemResourceSchema = z.object({
   tags: z.array(z.string()).optional(),
 });
 
-export const recommendationRationaleSchema = z.object({
-  profileFactors: z.array(z.string()),
-  resourceSelectionReasons: z.array(z.string()),
-  sequencingReasons: z.array(z.string()),
-  learningSciencePrinciples: z.array(z.string()).optional(),
-});
+export const recommendationRationaleSchema = z
+  .object({
+    profileFactors: z.array(z.string()),
+    sequencingReasons: z.array(z.string()),
+    learningSciencePrinciples: z.array(z.string()).optional(),
+  })
+  .strict();
 
-export const externalSuggestionSchema = z.object({
-  title: z.string(),
-  reason: z.string(),
-  verificationStatus: z.literal('unverified'),
-});
+export const skillGoalSchema = z.enum(SKILL_GOALS);
 
-export const learningPathStageSchema = z.object({
-  stageId: z.string().min(1),
-  title: z.string().min(1),
-  objective: z.string().min(1),
-  resourceIds: z.array(z.string()),
-  activities: z.array(z.string().min(1)).min(1),
-  expectedLearningOutcomes: z.array(z.string().min(1)).min(1),
-  estimatedTimeHours: z.number().positive(),
-  prerequisites: z.array(z.string()),
-  completionEvidence: z.array(z.string().min(1)).min(1),
-});
+export const learningPathStageSchema = z
+  .object({
+    stageId: z.string().min(1),
+    skillGoal: skillGoalSchema,
+    prerequisiteSkillGoals: z.array(skillGoalSchema),
+    fitReason: z.string().min(1),
+  })
+  .strict();
 
-export const learningPathSchema = z.object({
-  pathId: z.string().min(1),
-  learnerSummary: z.string().min(1),
-  pathGoal: z.string().min(1),
-  estimatedDurationWeeks: z.number().int().positive(),
-  stages: z.array(learningPathStageSchema).min(2),
-  rationale: recommendationRationaleSchema,
-  assumptions: z.array(z.string()),
-  warnings: z.array(z.string()),
-  externalSuggestions: z.array(externalSuggestionSchema).optional(),
-  version: z.number().int().positive(),
-  appliedIssueIds: z.array(z.string()).optional(),
-});
+export const learningPathSchema = z
+  .object({
+    pathId: z.string().min(1),
+    learnerSummary: z.string().min(1),
+    stages: z.array(learningPathStageSchema).min(2).max(6),
+    rationale: recommendationRationaleSchema,
+    assumptions: z.array(z.string()),
+    warnings: z.array(z.string()),
+    version: z.number().int().positive(),
+    appliedIssueIds: z.array(z.string()).optional(),
+  })
+  .strict()
+  .superRefine((path, ctx) => {
+    const stageIds = new Set<string>();
+    const earlierGoals = new Set<(typeof SKILL_GOALS)[number]>();
+    for (const [index, stage] of path.stages.entries()) {
+      if (stageIds.has(stage.stageId)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['stages', index, 'stageId'],
+          message: `Duplicate stageId: ${stage.stageId}`,
+        });
+      }
+      stageIds.add(stage.stageId);
+      for (const prerequisite of stage.prerequisiteSkillGoals) {
+        if (!earlierGoals.has(prerequisite)) {
+          ctx.addIssue({
+            code: 'custom',
+            path: ['stages', index, 'prerequisiteSkillGoals'],
+            message: `Prerequisite skill must appear earlier in the path: ${prerequisite}`,
+          });
+        }
+      }
+      earlierGoals.add(stage.skillGoal);
+    }
+  });
 
 export const reviewerSchema = z.enum(['general', 'content-expert', 'learning-scientist']);
 export const severitySchema = z.enum(['critical', 'major', 'minor']);
@@ -165,63 +183,71 @@ export const experimentConditionSchema = z.enum([
   'theory-retrieval',
 ]);
 
-export const publicPlanningBriefSchema = z.object({
-  learnerNeeds: z.array(z.string()),
-  priorKnowledge: z.array(z.string()),
-  learningObjectives: z.array(z.string()),
-  prerequisiteChain: z.array(z.string()),
-  cognitiveLoad: z.string(),
-  scaffolding: z.array(z.string()),
-  activeLearningMechanism: z.array(z.string()),
-  feedbackMechanism: z.array(z.string()),
-  motivationSupport: z.array(z.string()),
-  transferOrReflection: z.array(z.string()),
-  resourceJustification: z.array(z.string()),
-});
+export const publicPlanningBriefSchema = z
+  .object({
+    learnerNeeds: z.array(z.string()),
+    priorKnowledge: z.array(z.string()),
+    desiredOutcomes: z.array(z.string()),
+    targetSkillGoals: z.array(skillGoalSchema),
+    prerequisiteChain: z.array(z.string()),
+    cognitiveLoad: z.string(),
+    scaffoldingPrinciples: z.array(z.string()),
+    progressionPrinciples: z.array(z.string()),
+    personalizationNotes: z.array(z.string()),
+  })
+  .strict();
 
-export const scoreDimensionsSchema = z.object({
-  profileAlignment: z.number().min(1).max(5),
-  goalAlignment: z.number().min(1).max(5),
-  resourceRelevance: z.number().min(1).max(5),
-  sequenceCoherence: z.number().min(1).max(5),
-  prerequisiteCorrectness: z.number().min(1).max(5),
-  feasibility: z.number().min(1).max(5),
-  cognitiveLoadAppropriateness: z.number().min(1).max(5),
-  scaffoldingQuality: z.number().min(1).max(5),
-  activeLearningQuality: z.number().min(1).max(5),
-  feedbackAndReflection: z.number().min(1).max(5),
-  motivationSupport: z.number().min(1).max(5),
-  explanationFaithfulness: z.number().min(1).max(5),
-  diversityOfResources: z.number().min(1).max(5),
-});
+export const scoreDimensionsSchema = z
+  .object({
+    profileAlignment: z.number().min(1).max(5),
+    goalVocabularyCompliance: z.number().min(1).max(5),
+    sequenceCoherence: z.number().min(1).max(5),
+    prerequisiteCorrectness: z.number().min(1).max(5),
+    progressionQuality: z.number().min(1).max(5),
+    cognitiveLoadAppropriateness: z.number().min(1).max(5),
+    personalizationQuality: z.number().min(1).max(5),
+    explanationFaithfulness: z.number().min(1).max(5),
+    skillCoverage: z.number().min(1).max(5),
+  })
+  .strict();
 
-export const pathEvaluationSchema = z.object({
-  dimensions: scoreDimensionsSchema,
-  totalScore: z.number().min(0).max(100),
-  hallucinationRate: z.number().min(0).max(1),
-  hardFailures: z.array(z.string()),
-});
+export const pathEvaluationSchema = z
+  .object({
+    dimensions: scoreDimensionsSchema,
+    totalScore: z.number().min(0).max(100),
+    invalidSkillGoalRate: z.number().min(0).max(1),
+    hardFailures: z.array(z.string()),
+  })
+  .strict();
 
-export const userExplanationSchema = z.object({
-  summary: z.string(),
-  whyThisPathFitsYou: z.array(z.string()),
-  whyTheseResourcesWereSelected: z.array(z.string()),
-  whyThisOrderWasChosen: z.array(z.string()),
-  learningPrinciplesUsed: z.array(
-    z.object({
-      principle: z.string(),
-      plainLanguageExplanation: z.string(),
-      pathStageIds: z.array(z.string()),
-    }),
-  ),
-  profileMatches: z.array(z.string()),
-  stageRationales: z.array(z.object({ stageId: z.string(), rationale: z.string() })),
-  principlesUsed: z.array(
-    z.object({ principleId: z.string(), application: z.string(), stageIds: z.array(z.string()) }),
-  ),
-  resourceRationales: z.array(z.object({ resourceId: z.string(), rationale: z.string() })),
-  caveats: z.array(z.string()),
-});
+export const userExplanationSchema = z
+  .object({
+    summary: z.string(),
+    whyThisPathFitsYou: z.array(z.string()),
+    whyThisOrderWasChosen: z.array(z.string()),
+    learningPrinciplesUsed: z.array(
+      z.object({
+        principle: z.string(),
+        plainLanguageExplanation: z.string(),
+        pathStageIds: z.array(z.string()),
+      }),
+    ),
+    profileMatches: z.array(z.string()),
+    stageRationales: z.array(
+      z
+        .object({
+          stageId: z.string(),
+          skillGoal: skillGoalSchema,
+          rationale: z.string(),
+        })
+        .strict(),
+    ),
+    principlesUsed: z.array(
+      z.object({ principleId: z.string(), application: z.string(), stageIds: z.array(z.string()) }),
+    ),
+    caveats: z.array(z.string()),
+  })
+  .strict();
 
 export const callMetricSchema = z.object({
   agent: z.string(),
@@ -246,41 +272,43 @@ export const pathDiffSchema = z.object({
   appliedIssueIds: z.array(z.string()),
 });
 
-export const workflowArtifactSchema = z.object({
-  schemaVersion: z.literal('1.0.0'),
-  runId: z.string(),
-  caseId: z.string(),
-  condition: experimentConditionSchema,
-  theoryContext: z.object({
-    status: z.enum(['none', 'mock', 'formal']),
-    formalExperiment: z.boolean(),
-    sourceFiles: z.array(z.string()),
-    warning: z.string().optional(),
-  }),
-  backend: z.string(),
-  seed: z.number().int(),
-  startedAt: z.string(),
-  finishedAt: z.string(),
-  candidateResources: z.array(stemResourceSchema),
-  planningBrief: publicPlanningBriefSchema.optional(),
-  versions: z.array(learningPathSchema).min(1),
-  reviewRounds: z.array(z.array(reviewResultSchema)),
-  revisionBriefs: z.array(revisionBriefSchema),
-  diffs: z.array(pathDiffSchema),
-  evaluations: z.array(pathEvaluationSchema),
-  calls: z.array(callMetricSchema),
-  revisionCount: z.number().int().min(0).max(2),
-  stopReason: z.enum([
-    'quality_threshold',
-    'revision_limit',
-    'no_actionable_review',
-    'no_revisions_requested',
-  ]),
-  explanation: userExplanationSchema,
-});
+export const workflowArtifactSchema = z
+  .object({
+    schemaVersion: z.literal('2.0.0'),
+    runId: z.string(),
+    caseId: z.string(),
+    condition: experimentConditionSchema,
+    theoryContext: z.object({
+      status: z.enum(['none', 'mock', 'formal']),
+      formalExperiment: z.boolean(),
+      sourceFiles: z.array(z.string()),
+      warning: z.string().optional(),
+    }),
+    backend: z.string(),
+    seed: z.number().int(),
+    startedAt: z.string(),
+    finishedAt: z.string(),
+    planningBrief: publicPlanningBriefSchema.optional(),
+    versions: z.array(learningPathSchema).min(1),
+    reviewRounds: z.array(z.array(reviewResultSchema)),
+    revisionBriefs: z.array(revisionBriefSchema),
+    diffs: z.array(pathDiffSchema),
+    evaluations: z.array(pathEvaluationSchema),
+    calls: z.array(callMetricSchema),
+    revisionCount: z.number().int().min(0).max(2),
+    stopReason: z.enum([
+      'quality_threshold',
+      'revision_limit',
+      'no_actionable_review',
+      'no_revisions_requested',
+    ]),
+    explanation: userExplanationSchema,
+  })
+  .strict();
 
 export type LearnerProfile = z.infer<typeof learnerProfileSchema>;
 export type StemResource = z.infer<typeof stemResourceSchema>;
+export type SkillGoal = z.infer<typeof skillGoalSchema>;
 export type LearningPath = z.infer<typeof learningPathSchema>;
 export type LearningPathStage = z.infer<typeof learningPathStageSchema>;
 export type ReviewIssue = z.infer<typeof reviewIssueSchema>;

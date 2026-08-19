@@ -4,26 +4,22 @@ import { diffPaths } from './path-diff';
 import { generatePathV1, revisePath } from '../agents/path-generator';
 import { runContentExpert, runGeneralCritic, runLearningScientist } from '../agents/reviewers';
 import { evaluatePath } from '../evaluation/scorer';
-import { selectCandidateResources, assertCatalogGrounding } from '../services/resource-catalog';
 import { buildUserExplanation } from '../services/user-explanation';
 import {
   experimentConditionSchema,
   learnerProfileSchema,
   learningSciencePrincipleSchema,
-  stemResourceSchema,
   workflowArtifactSchema,
   type CallMetric,
   type ExperimentCondition,
   type LearnerProfile,
   type LearningSciencePrinciple,
-  type StemResource,
   type WorkflowArtifact,
 } from '../schemas';
 
 export interface RunStemWorkflowOptions {
   caseId: string;
   profile: LearnerProfile;
-  resourceCatalog: StemResource[];
   principles: LearningSciencePrinciple[];
   condition?: ExperimentCondition;
   maxRevisions?: number;
@@ -70,22 +66,16 @@ export async function runStemPathWorkflow(
 ): Promise<WorkflowArtifact> {
   const startedAt = new Date().toISOString();
   const profile = learnerProfileSchema.parse(options.profile);
-  const resourceCatalog = stemResourceSchema.array().parse(options.resourceCatalog);
   const principles = learningSciencePrincipleSchema.array().parse(options.principles);
   const condition = experimentConditionSchema.parse(options.condition ?? 'baseline');
   const maxRevisions = Math.max(0, Math.min(2, options.maxRevisions ?? 2));
   const qualityThreshold = Math.max(0, Math.min(100, options.qualityThreshold ?? 80));
   const calls: CallMetric[] = [];
-  const candidates = selectCandidateResources(profile, resourceCatalog);
-  if (candidates.length < 2) {
-    throw new Error(`At least two candidate resources are required; found ${candidates.length}`);
-  }
-
   const generated = await measured(calls, 'path-generator', () =>
-    generatePathV1({ profile, resources: candidates, condition }),
+    generatePathV1({ profile, condition }),
   );
   const versions = [generated.path];
-  const evaluations = [evaluatePath(generated.path, profile, candidates)];
+  const evaluations = [evaluatePath(generated.path, profile)];
   const reviewRounds = [];
   const revisionBriefs = [];
   const diffs = [];
@@ -98,7 +88,7 @@ export async function runStemPathWorkflow(
     const reviews = await Promise.all([
       measured(calls, 'general-critic', () => runGeneralCritic(current, profile)),
       measured(calls, 'content-expert', () => runContentExpert(current)),
-      measured(calls, 'learning-scientist', () => runLearningScientist(current, candidates)),
+      measured(calls, 'learning-scientist', () => runLearningScientist(current)),
     ]);
     reviewRounds.push(reviews);
     const brief = aggregateReviews(reviews);
@@ -110,13 +100,9 @@ export async function runStemPathWorkflow(
     const revised = await measured(calls, 'path-reviser', () =>
       revisePath({ path: current, brief, profile }),
     );
-    assertCatalogGrounding(
-      revised.stages.flatMap((stage) => stage.resourceIds),
-      candidates,
-    );
     versions.push(revised);
     diffs.push(diffPaths(current, revised));
-    evaluations.push(evaluatePath(revised, profile, candidates));
+    evaluations.push(evaluatePath(revised, profile));
     revisionCount += 1;
   }
 
@@ -127,12 +113,8 @@ export async function runStemPathWorkflow(
   }
 
   const finalPath = versions.at(-1)!;
-  assertCatalogGrounding(
-    finalPath.stages.flatMap((stage) => stage.resourceIds),
-    candidates,
-  );
   const artifact = {
-    schemaVersion: '1.0.0' as const,
+    schemaVersion: '2.0.0' as const,
     runId:
       options.runId ??
       `${options.caseId}-${condition}-seed${options.seed ?? 42}-${Date.now().toString(36)}`,
@@ -146,11 +128,10 @@ export async function runStemPathWorkflow(
         ? { warning: 'Unclassified principles supplied; not a formal experiment.' }
         : {}),
     },
-    backend: 'deterministic-stem-v1',
+    backend: 'deterministic-skill-goals-v2',
     seed: options.seed ?? 42,
     startedAt,
     finishedAt: new Date().toISOString(),
-    candidateResources: candidates,
     planningBrief: generated.planningBrief,
     versions,
     reviewRounds,
@@ -163,7 +144,6 @@ export async function runStemPathWorkflow(
     explanation: buildUserExplanation({
       path: finalPath,
       profile,
-      resources: candidates,
       principles,
     }),
   };
