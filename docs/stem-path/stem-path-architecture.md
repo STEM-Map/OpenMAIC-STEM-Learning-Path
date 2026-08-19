@@ -1,89 +1,79 @@
-# STEM 个性化学习路径 Multi-Agent 原型架构
+# STEM 技能型学习路径 Multi-Agent 架构
 
-## 1. 目标与范围
+## 1. 目标与边界
 
-原型面向上海青少年，把 learner profile 与经过校验的候选资源转换为可执行、可审查、可修订和可解释的学习路径。模块位于 `lib/stem-path`，不修改 OpenMAIC 原有课堂业务。
-
-Feature 1 不依赖任何 theory fixture。Feature 2 因未发现用户提供的理论材料而保持暂停；当前只有 mock-only 接口与 runner smoke test。
+Feature 1 只把 learner profile 转换为有顺序、可评审、可修订的技能目标路径。具体知识内容、课程、活动、任务、完成证据、时间安排以及线上/线下资源全部属于后续模块，不进入 V1、V2 或后续修订版本。
 
 ## 2. 工作流
 
 ```text
-validate input
-  → select/rank catalog resources
-  → Path Generator produces V1
-  → [General Critic | STEM Expert | Learning Scientist] in parallel
+validate learner profile
+  → Path Generator produces skill-goal V1
+  → [General Critic | Content Expert | Learning Scientist] in parallel
   → deterministic Review Aggregator
   → Path Reviser produces V2
-  → deterministic evaluator
-  → if below threshold and revision budget remains: review/revise to V3
+  → deterministic skill-path evaluator
+  → if below threshold and revision budget remains: review/revise once more
   → save artifact and user explanation
 ```
 
-工作流状态显式保存 `revisionCount`，并在入口把 `maxRevisions` 限制为 0–2。并行 review 只读取同一个冻结版本；aggregator 按严重性、stage、reviewer 和 issue id 排序，合并重复建议，保留冲突，不调用模型。
+工作流保留显式版本、并行评审、确定性聚合、字段级 diff 和最多两次修订的工程边界。
 
-## 3. 目录
+## 3. 数据契约
 
-```text
-lib/stem-path/
-  schemas/
-  agents/
-  workflow/
-  services/
-  evaluation/
-  prompts/
-fixtures/stem-path/
-inputs/learning_science_raw/       # 用户原始材料，只读
-knowledge/learning_science/        # 整理后的可追溯结构化知识
-scripts/
-tests/stem-path/
-examples/stem-path/
-```
+技能目标必须是以下九个值之一：
+
+`Vibe Coding｜计算思维—问题分解｜计算思维—抽象与建模｜计算思维—测试与调试｜工程设计｜科学探究｜数据分析｜跨学科连接｜前沿视野`
+
+每个 stage 使用严格 Zod Schema，只允许：
+
+- `stageId`
+- `skillGoal`
+- `prerequisiteSkillGoals`
+- `fitReason`
+
+未知字段会被拒绝；`prerequisiteSkillGoals` 只能引用数组中更早出现的技能目标。
 
 ## 4. Agent 职责
 
-- Path Generator/Reviser：生成 V1，并只根据聚合 brief 修改可追溯字段。
-- General Critic：查完整性、可执行性、预算、画像匹配和依赖关系。
-- STEM Content Expert：查内容顺序、先修知识、安全和学科准确性。
-- Learning Scientist：Feature 1 使用任务定义中的通用质量维度；正式 Feature 2 只能使用已提供、已结构化的原则，不生成来源。
-- Review Aggregator：纯函数；去重、冲突标注、must-fix 排序、形成 revision brief。
+- Path Generator：根据画像选择并排列固定技能目标。
+- General Critic：检查画像匹配和抽象说明，不要求具体内容。
+- Content Expert：检查技能前置关系和词表合规性。
+- Learning Scientist：检查技能层级、认知负担和递进，不要求活动或完成证据。
+- Review Aggregator：纯函数合并问题、保留来源和冲突。
+- Path Reviser：只能修改技能选择、顺序、前置技能或抽象匹配理由。
 
-## 5. 数据与资源边界
+## 5. Feature 1 与 Feature 2 的接口
 
-所有数据使用 Zod。正常 `resourceIds` 必须属于候选目录；模型希望提出目录外资源时，只能写入 `externalSuggestions`，并标记未验证。模拟资源不伪造官方 URL，标题明确包含“模拟资源”。
+Feature 1 输出 `skillGoal`。Feature 2 后续用同一个固定值与资源的“可支持的学习目标”字段匹配，再附加资源详情。
 
-## 6. 模型接缝
+Feature 1 不读取候选资源目录，不包含 `resourceIds`，也不为没有资源的节点生成替代教学内容。
 
-`StructuredAgentModel` 抽象返回已校验对象和调用指标。当前提供：
+## 6. 评分
 
-- 确定性 Agent 函数：默认、离线；用于 Feature 1 流程与回归测试。
-- `OpenMaicStructuredModel`：可选，复用 OpenMAIC 的模型解析与 AI SDK；输出先 JSON 修复，再 Zod 校验。
+确定性评分覆盖：
 
-无论后端为何种实现，workflow、aggregator、scorer、artifact store 都保持一致。
+- 画像匹配；
+- 固定词表合规；
+- 顺序连贯性；
+- 前置技能正确性；
+- 能力递进；
+- 节点数量与认知负担；
+- 个性化理由；
+- 解释忠实性；
+- 技能覆盖度。
 
-## 7. 工件与可观测性
+资源相关性、资源多样性、资源合法性和活动完成证据不再属于 Feature 1 评分。
 
-每个 run 保存：
+## 7. 工件与验证
 
-- manifest：schema version、backend/model、condition、case、seed、开始/结束时间；
-- theory context：`none | mock | formal`、source files、formal experiment 标记与警告；
-- candidate resources；
-- V1；
-- 每个 reviewer 的原始 review；
-- 聚合 brief；
-- 每次修订后的 V2/V3；
-- V1 与 final 的评分；
-- 每个版本 diff；
-- 每次 Agent 调用的 token、latency、retry、error；
-- 最终停止原因；
-- 用户可见解释。
+`WorkflowArtifact` 使用 `schemaVersion: 2.0.0`，保留 versions、review rounds、revision briefs、diffs、evaluations、calls、stop reason 和 explanation。
 
-默认保存到 `artifacts/stem-path/<run-id>/run.json`。示例工件另存于 `examples/stem-path`，便于在不执行模型时检查。
+测试必须证明：
 
-## 8. 终止与失败
-
-- schema 失败：模型调用最多按配置重试，随后 run 失败并保存错误；
-- reviewer 失败：记录失败；其他 review 仍可聚合，但少于两个成功 reviewer 时 run 不通过质量门；
-- 达到质量阈值：停止；
-- 达到 `maxRevisions`：停止并标记 `revision_limit`；
-- 无 must-fix：即使分数略低也可停止为 `no_actionable_review`，避免空修订循环。
+- 所有版本只使用固定技能词表；
+- stage 不接受具体内容字段；
+- 前置技能只引用更早节点；
+- Reviewer issue 指向真实 stage；
+- V2 应用全部 must-fix；
+- 相同输入可重复得到相同业务结果。

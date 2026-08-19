@@ -8,19 +8,10 @@ export function diffPaths(from: LearningPath, to: LearningPath): PathDiff {
         return {
           stageId: stage.stageId,
           changedFields: ['added'],
-          summary: `新增阶段“${stage.title}”`,
+          summary: `新增技能目标“${stage.skillGoal}”`,
         };
       }
-      const fields = [
-        'title',
-        'objective',
-        'resourceIds',
-        'activities',
-        'expectedLearningOutcomes',
-        'estimatedTimeHours',
-        'prerequisites',
-        'completionEvidence',
-      ].filter(
+      const fields = ['skillGoal', 'prerequisiteSkillGoals', 'fitReason'].filter(
         (field) =>
           JSON.stringify(previous[field as keyof typeof previous]) !==
           JSON.stringify(stage[field as keyof typeof stage]),

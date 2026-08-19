@@ -15,7 +15,6 @@ async function main(): Promise<void> {
     const artifact = await runStemPathWorkflow({
       caseId,
       profile: fixtures.profile,
-      resourceCatalog: fixtures.resources,
       principles: [],
       condition: 'baseline',
       theoryContext: {
