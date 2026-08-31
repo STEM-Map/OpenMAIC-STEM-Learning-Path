@@ -1,0 +1,24 @@
+# Credentials and local Vercel metadata
+.env*
+.vercel/
+server-providers*.yml
+*.pem
+
+# Repository and local build state
+.git/
+.next/
+node_modules/
+packages/*/node_modules/
+coverage/
+logs/
+assets/
+
+# Local transfer and analysis artifacts
+openmaic补充.zip
+.hallmark/
+app/graphify-out/
+e2e/screenshots/
+
+# Self-hosting files are not needed by the Vercel build
+Dockerfile
+docker-compose.yml

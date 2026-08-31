@@ -1,0 +1,13 @@
+{
+  "learnerId": "case-c",
+  "age": 12,
+  "grade": "初中一年级",
+  "location": { "district": "徐汇区" },
+  "interests": ["环境科学", "城市生态", "水质观察"],
+  "currentKnowledge": ["了解基础生态系统概念"],
+  "learningGoals": ["学会提出可观察的环境问题", "完成一次附近的实地观察记录"],
+  "preferredLearningModes": ["hands-on", "field-visit", "discussion"],
+  "weeklyTimeBudgetHours": 1.5,
+  "targetDurationWeeks": 5,
+  "constraints": ["线下活动不能离徐汇区太远", "单次活动不超过 90 分钟"]
+}

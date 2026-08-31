@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server';
+import { z } from 'zod';
 import { callLLM } from '@/lib/ai/llm';
 import { apiError, apiSuccess } from '@/lib/server/api-response';
 import { resolveModelFromRequest } from '@/lib/server/resolve-model';
@@ -6,7 +7,6 @@ import activityCatalog from '@/data/learning-path/activity-catalog.json';
 import {
   attachResources,
   attachGeneratedContents,
-  buildCompletePathPrompt,
   buildMissingContentPrompt,
   buildGeneratorPrompt,
   buildReviewerPrompt,
@@ -15,6 +15,7 @@ import {
   generatedNodeContentSchema,
   learningResourceSchema,
   parseModelJson,
+  parseModelValue,
   pathSchema,
   type GeneratedNodeContent,
   type LearningPath,
@@ -22,13 +23,14 @@ import {
 
 export const maxDuration = 300;
 
+const generatedContentsResponseSchema = z.object({
+  contents: generatedNodeContentSchema.array(),
+});
+
+const CONTENT_BATCH_SIZE = 2;
+
 function parseJsonObject(text: string): unknown {
-  return JSON.parse(
-    text
-      .trim()
-      .replace(/^```(?:json)?\s*/, '')
-      .replace(/\s*```$/, ''),
-  );
+  return parseModelValue(text);
 }
 
 export async function POST(request: NextRequest) {
@@ -39,13 +41,13 @@ export async function POST(request: NextRequest) {
     const learningScience = body.mode === 'learning-science';
     const deepReview = body.reviewMode === 'deep';
     const { model, thinkingConfig } = await resolveModelFromRequest(request, body);
-    const invoke = async (prompt: string) =>
+    const invoke = async (prompt: string, maxOutputTokens = 6000) =>
       (
         await callLLM(
           {
             model,
             prompt,
-            maxOutputTokens: 6000,
+            maxOutputTokens,
             maxRetries: 0,
             abortSignal: AbortSignal.timeout(180_000),
           },
@@ -55,33 +57,45 @@ export async function POST(request: NextRequest) {
         )
       ).text;
 
+    const generateStructured = async <T>(
+      prompt: string,
+      parse: (text: string) => T,
+      maxOutputTokens = 6000,
+    ): Promise<T> => {
+      let lastError: unknown;
+      for (let attempt = 0; attempt < 2; attempt += 1) {
+        const retryInstruction =
+          attempt === 0
+            ? ''
+            : '\n上一次返回无法解析或字段不完整。请重新生成完整结果，只输出一个合法 JSON，不要使用 Markdown 代码块或附加说明。';
+        try {
+          return parse(await invoke(`${prompt}${retryInstruction}`, maxOutputTokens));
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      throw lastError;
+    };
+
     let generatedContents: GeneratedNodeContent[] = [];
-    let initialPath: LearningPath;
-    if (deepReview) {
-      initialPath = parseModelJson(
-        await invoke(buildGeneratorPrompt(profile, learningScience)),
-        pathSchema,
-      );
-    } else {
-      const complete = parseJsonObject(
-        await invoke(buildCompletePathPrompt(profile, learningScience)),
-      ) as { path?: unknown; contents?: unknown };
-      initialPath = pathSchema.parse(complete.path);
-      const parsedContents = generatedNodeContentSchema.array().safeParse(complete.contents);
-      generatedContents = parsedContents.success ? parsedContents.data : [];
-    }
+    const initialPath: LearningPath = await generateStructured(
+      buildGeneratorPrompt(profile, learningScience),
+      (text) => parseModelJson(text, pathSchema),
+    );
     const reviews = deepReview
       ? await Promise.all(
           (['critic', 'content-expert', 'learning-scientist'] as const).map(async (kind) => {
-            const raw = await invoke(buildReviewerPrompt(kind, profile, initialPath));
-            return parseJsonObject(raw);
+            return generateStructured(
+              buildReviewerPrompt(kind, profile, initialPath),
+              parseJsonObject,
+            );
           }),
         )
       : [];
     const v2 = deepReview
-      ? parseModelJson(
-          await invoke(buildRevisionPrompt(profile, initialPath, reviews, learningScience)),
-          pathSchema,
+      ? await generateStructured(
+          buildRevisionPrompt(profile, initialPath, reviews, learningScience),
+          (text) => parseModelJson(text, pathSchema),
         )
       : initialPath;
     let finalPath = attachResources(v2, resources, profile);
@@ -93,13 +107,15 @@ export async function POST(request: NextRequest) {
     const missingStages = finalPath.stages.filter(
       (stage) => stage.resources.length === 0 && !stage.generatedContent,
     );
-    if (missingStages.length > 0) {
-      const rawContents = parseJsonObject(
-        await invoke(buildMissingContentPrompt(profile, missingStages)),
-      ) as { contents?: unknown };
-      const supplementalContents = generatedNodeContentSchema.array().parse(rawContents.contents);
-      finalPath = attachGeneratedContents(finalPath, supplementalContents);
+    for (let index = 0; index < missingStages.length; index += CONTENT_BATCH_SIZE) {
+      const stageBatch = missingStages.slice(index, index + CONTENT_BATCH_SIZE);
+      const response = await generateStructured(
+        buildMissingContentPrompt(profile, stageBatch),
+        (text) => generatedContentsResponseSchema.parse(parseJsonObject(text)),
+      );
+      generatedContents = generatedContents.concat(response.contents);
     }
+    finalPath = attachGeneratedContents(finalPath, generatedContents);
 
     return apiSuccess({
       finalPath,

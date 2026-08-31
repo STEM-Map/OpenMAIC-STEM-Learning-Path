@@ -1,0 +1,11 @@
+{
+  "mode": "learning-science",
+  "profile": {
+    "age": 15,
+    "interests": ["化学实验", "科学研究"],
+    "currentKnowledge": ["基础化学"],
+    "goals": ["学习科学研究的基本方法", "完成一个小型探究项目"],
+    "preferredModes": ["offline", "hands-on", "project-based"],
+    "weeklyHours": 3
+  }
+}

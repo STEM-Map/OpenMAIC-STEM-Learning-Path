@@ -1,0 +1,618 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "case-a-baseline-demo",
+  "caseId": "case-a",
+  "condition": "baseline",
+  "theoryContext": {
+    "status": "none",
+    "formalExperiment": false,
+    "sourceFiles": []
+  },
+  "backend": "deterministic-stem-v1",
+  "seed": 42,
+  "startedAt": "2026-07-25T08:27:36.340Z",
+  "finishedAt": "2026-07-25T08:27:36.376Z",
+  "candidateResources": [
+    {
+      "resourceId": "robotics-xuhui-workshop",
+      "title": "徐汇青少年机器人工作坊（模拟资源）",
+      "description": "使用低压模块完成传感器、马达与避障搭建，需成人或教师在场。",
+      "resourceType": "workshop",
+      "deliveryMode": "offline",
+      "subjects": [
+        "机器人",
+        "工程",
+        "编程"
+      ],
+      "ageRange": {
+        "min": 9,
+        "max": 13
+      },
+      "learningOutcomes": [
+        "连接传感器与执行器",
+        "测试并改进避障规则"
+      ],
+      "location": {
+        "name": "徐汇青少年活动点（模拟）",
+        "district": "徐汇区"
+      },
+      "duration": "每次 90 分钟",
+      "tags": [
+        "hands-on",
+        "project-based",
+        "adult-supervision"
+      ]
+    },
+    {
+      "resourceId": "robotics-simulator",
+      "title": "机器人传感器在线模拟器（模拟资源）",
+      "description": "通过浏览器调整阈值并观察虚拟机器人反馈。",
+      "resourceType": "activity",
+      "deliveryMode": "online",
+      "subjects": [
+        "机器人",
+        "编程"
+      ],
+      "ageRange": {
+        "min": 9,
+        "max": 16
+      },
+      "learningOutcomes": [
+        "解释输入—规则—输出",
+        "用测试数据调整阈值"
+      ],
+      "duration": "45 分钟",
+      "tags": [
+        "hands-on",
+        "feedback"
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "pathId": "case-a-baseline",
+      "learnerSummary": "10 岁；兴趣为机器人、机械结构、动手实验；每周 3 小时；偏好hands-on、project-based。",
+      "pathGoal": "理解传感器与控制的基础；完成一个会避障的小机器人",
+      "estimatedDurationWeeks": 6,
+      "stages": [
+        {
+          "stageId": "stage-1",
+          "title": "认识输入与输出",
+          "objective": "用自己的话解释传感器、规则和马达之间的关系",
+          "resourceIds": [
+            "robotics-xuhui-workshop"
+          ],
+          "activities": [
+            "阅读或观看候选资源，了解：用自己的话解释传感器、规则和马达之间的关系",
+            "完成本阶段练习或制作"
+          ],
+          "expectedLearningOutcomes": [
+            "用自己的话解释传感器、规则和马达之间的关系"
+          ],
+          "estimatedTimeHours": 6,
+          "prerequisites": [],
+          "completionEvidence": [
+            "完成活动记录"
+          ]
+        },
+        {
+          "stageId": "stage-2",
+          "title": "搭建并测试",
+          "objective": "完成一个最小可运行搭建并收集测试结果",
+          "resourceIds": [
+            "robotics-simulator"
+          ],
+          "activities": [
+            "阅读或观看候选资源，了解：完成一个最小可运行搭建并收集测试结果",
+            "完成本阶段练习或制作"
+          ],
+          "expectedLearningOutcomes": [
+            "完成一个最小可运行搭建并收集测试结果"
+          ],
+          "estimatedTimeHours": 6,
+          "prerequisites": [],
+          "completionEvidence": [
+            "完成活动记录"
+          ]
+        },
+        {
+          "stageId": "stage-3",
+          "title": "改进避障作品",
+          "objective": "根据测试证据改进避障规则",
+          "resourceIds": [
+            "robotics-xuhui-workshop"
+          ],
+          "activities": [
+            "阅读或观看候选资源，了解：根据测试证据改进避障规则",
+            "完成本阶段练习或制作"
+          ],
+          "expectedLearningOutcomes": [
+            "根据测试证据改进避障规则"
+          ],
+          "estimatedTimeHours": 6,
+          "prerequisites": [],
+          "completionEvidence": [
+            "完成活动记录"
+          ]
+        }
+      ],
+      "rationale": {
+        "profileFactors": [
+          "年龄 10",
+          "每周时间 3 小时",
+          "hands-on",
+          "project-based"
+        ],
+        "resourceSelectionReasons": [
+          "robotics-xuhui-workshop 与目标、年龄或地点约束匹配",
+          "robotics-simulator 与目标、年龄或地点约束匹配"
+        ],
+        "sequencingReasons": [
+          "从了解概念到完成作品"
+        ]
+      },
+      "assumptions": [
+        "模拟资源在计划周期内可用，正式部署前需要运营人员复核"
+      ],
+      "warnings": [
+        "线下工具或实地活动需要成人陪同并遵守场地安全要求"
+      ],
+      "version": 1
+    },
+    {
+      "pathId": "case-a-baseline",
+      "learnerSummary": "10 岁；兴趣为机器人、机械结构、动手实验；每周 3 小时；偏好hands-on、project-based。",
+      "pathGoal": "理解传感器与控制的基础；完成一个会避障的小机器人",
+      "estimatedDurationWeeks": 6,
+      "stages": [
+        {
+          "stageId": "stage-1",
+          "title": "认识输入与输出",
+          "objective": "用自己的话解释传感器、规则和马达之间的关系",
+          "resourceIds": [
+            "robotics-xuhui-workshop"
+          ],
+          "activities": [
+            "阅读或观看候选资源，了解：用自己的话解释传感器、规则和马达之间的关系",
+            "完成本阶段练习或制作",
+            "使用检查表或同伴意见获得一次具体反馈，并据此修正成果",
+            "用 3 分钟从记忆中回顾本阶段关键概念"
+          ],
+          "expectedLearningOutcomes": [
+            "用自己的话解释传感器、规则和马达之间的关系"
+          ],
+          "estimatedTimeHours": 6,
+          "prerequisites": [],
+          "completionEvidence": [
+            "认识输入与输出的可检查作品、代码、图表或观察记录",
+            "反馈前后对照及一条基于证据的修改说明"
+          ]
+        },
+        {
+          "stageId": "stage-2",
+          "title": "搭建并测试",
+          "objective": "完成一个最小可运行搭建并收集测试结果",
+          "resourceIds": [
+            "robotics-simulator"
+          ],
+          "activities": [
+            "阅读或观看候选资源，了解：完成一个最小可运行搭建并收集测试结果",
+            "完成本阶段练习或制作",
+            "使用检查表或同伴意见获得一次具体反馈，并据此修正成果",
+            "用 3 分钟从记忆中回顾本阶段关键概念"
+          ],
+          "expectedLearningOutcomes": [
+            "完成一个最小可运行搭建并收集测试结果"
+          ],
+          "estimatedTimeHours": 6,
+          "prerequisites": [
+            "stage-1"
+          ],
+          "completionEvidence": [
+            "搭建并测试的可检查作品、代码、图表或观察记录",
+            "反馈前后对照及一条基于证据的修改说明"
+          ]
+        },
+        {
+          "stageId": "stage-3",
+          "title": "改进避障作品",
+          "objective": "根据测试证据改进避障规则",
+          "resourceIds": [
+            "robotics-xuhui-workshop"
+          ],
+          "activities": [
+            "阅读或观看候选资源，了解：根据测试证据改进避障规则",
+            "完成本阶段练习或制作",
+            "使用检查表或同伴意见获得一次具体反馈，并据此修正成果",
+            "写下关键修改、证据与一个可迁移的新情境"
+          ],
+          "expectedLearningOutcomes": [
+            "根据测试证据改进避障规则"
+          ],
+          "estimatedTimeHours": 6,
+          "prerequisites": [
+            "stage-2"
+          ],
+          "completionEvidence": [
+            "改进避障作品的可检查作品、代码、图表或观察记录",
+            "反馈前后对照及一条基于证据的修改说明"
+          ]
+        }
+      ],
+      "rationale": {
+        "profileFactors": [
+          "年龄 10",
+          "每周时间 3 小时",
+          "hands-on",
+          "project-based"
+        ],
+        "resourceSelectionReasons": [
+          "robotics-xuhui-workshop 与目标、年龄或地点约束匹配",
+          "robotics-simulator 与目标、年龄或地点约束匹配"
+        ],
+        "sequencingReasons": [
+          "从了解概念到完成作品",
+          "根据并行评审加入显式先修关系、反馈检查点与末段迁移反思"
+        ]
+      },
+      "assumptions": [
+        "模拟资源在计划周期内可用，正式部署前需要运营人员复核"
+      ],
+      "warnings": [
+        "线下工具或实地活动需要成人陪同并遵守场地安全要求"
+      ],
+      "version": 2,
+      "appliedIssueIds": [
+        "science-feedback-loop",
+        "general-specific-evidence",
+        "content-prerequisite-chain",
+        "science-reflection-transfer"
+      ]
+    }
+  ],
+  "reviewRounds": [
+    [
+      {
+        "reviewer": "general",
+        "overallScore": 82,
+        "dimensionScores": {
+          "personalization": 72,
+          "feasibility": 92
+        },
+        "strengths": [
+          "主题、年龄和周时间预算已写入路径"
+        ],
+        "issues": [
+          {
+            "issueId": "general-specific-evidence",
+            "severity": "major",
+            "stageIds": [
+              "stage-1",
+              "stage-2",
+              "stage-3"
+            ],
+            "description": "完成证据过于笼统，无法判断目标是否达成。",
+            "evidence": "阶段只要求“完成活动记录”，没有作品、数据或解释标准。",
+            "recommendation": "为每个阶段增加可检查成果和一条基于反馈的修改说明。"
+          }
+        ],
+        "mustFix": [
+          "general-specific-evidence"
+        ],
+        "optionalImprovements": []
+      },
+      {
+        "reviewer": "content-expert",
+        "overallScore": 75,
+        "dimensionScores": {
+          "contentAccuracy": 90,
+          "prerequisiteCorrectness": 60
+        },
+        "strengths": [
+          "目标从基础理解走向应用项目"
+        ],
+        "issues": [
+          {
+            "issueId": "content-prerequisite-chain",
+            "severity": "major",
+            "stageIds": [
+              "stage-2",
+              "stage-3"
+            ],
+            "description": "后续阶段没有显式依赖前一阶段的成果。",
+            "evidence": "prerequisites 为空，内容递进无法被机器检查。",
+            "recommendation": "把前一 stage id 写入 prerequisites，并在活动中安排先修回顾。"
+          }
+        ],
+        "mustFix": [
+          "content-prerequisite-chain"
+        ],
+        "optionalImprovements": []
+      },
+      {
+        "reviewer": "learning-scientist",
+        "overallScore": 73,
+        "dimensionScores": {
+          "activeLearning": 90,
+          "feedbackAndReflection": 55
+        },
+        "strengths": [
+          "使用了 2 个落库资源"
+        ],
+        "issues": [
+          {
+            "issueId": "science-feedback-loop",
+            "severity": "major",
+            "stageIds": [
+              "stage-1",
+              "stage-2"
+            ],
+            "description": "部分阶段缺少反馈—修正闭环。",
+            "evidence": "活动和完成证据没有说明学习者如何获得反馈并修改成果。",
+            "recommendation": "每阶段加入具体反馈来源、修正动作和前后对照证据。"
+          },
+          {
+            "issueId": "science-reflection-transfer",
+            "severity": "major",
+            "stageIds": [
+              "stage-3"
+            ],
+            "description": "末阶段没有反思或迁移任务。",
+            "evidence": "完成后只提交成果，没有解释策略、局限或新情境应用。",
+            "recommendation": "要求记录关键修改及证据，并在新数据或新场景中复用方法。"
+          }
+        ],
+        "mustFix": [
+          "science-feedback-loop",
+          "science-reflection-transfer"
+        ],
+        "optionalImprovements": []
+      }
+    ]
+  ],
+  "revisionBriefs": [
+    {
+      "mustFix": [
+        {
+          "issueId": "science-feedback-loop",
+          "severity": "major",
+          "stageIds": [
+            "stage-1",
+            "stage-2"
+          ],
+          "description": "部分阶段缺少反馈—修正闭环。",
+          "evidence": "活动和完成证据没有说明学习者如何获得反馈并修改成果。",
+          "recommendation": "每阶段加入具体反馈来源、修正动作和前后对照证据。",
+          "raisedBy": [
+            "learning-scientist"
+          ],
+          "conflict": false
+        },
+        {
+          "issueId": "general-specific-evidence",
+          "severity": "major",
+          "stageIds": [
+            "stage-1",
+            "stage-2",
+            "stage-3"
+          ],
+          "description": "完成证据过于笼统，无法判断目标是否达成。",
+          "evidence": "阶段只要求“完成活动记录”，没有作品、数据或解释标准。",
+          "recommendation": "为每个阶段增加可检查成果和一条基于反馈的修改说明。",
+          "raisedBy": [
+            "general"
+          ],
+          "conflict": false
+        },
+        {
+          "issueId": "content-prerequisite-chain",
+          "severity": "major",
+          "stageIds": [
+            "stage-2",
+            "stage-3"
+          ],
+          "description": "后续阶段没有显式依赖前一阶段的成果。",
+          "evidence": "prerequisites 为空，内容递进无法被机器检查。",
+          "recommendation": "把前一 stage id 写入 prerequisites，并在活动中安排先修回顾。",
+          "raisedBy": [
+            "content-expert"
+          ],
+          "conflict": false
+        },
+        {
+          "issueId": "science-reflection-transfer",
+          "severity": "major",
+          "stageIds": [
+            "stage-3"
+          ],
+          "description": "末阶段没有反思或迁移任务。",
+          "evidence": "完成后只提交成果，没有解释策略、局限或新情境应用。",
+          "recommendation": "要求记录关键修改及证据，并在新数据或新场景中复用方法。",
+          "raisedBy": [
+            "learning-scientist"
+          ],
+          "conflict": false
+        }
+      ],
+      "optionalImprovements": [],
+      "conflicts": [],
+      "summary": "共合并 4 个问题，其中 4 个必须修复。"
+    }
+  ],
+  "diffs": [
+    {
+      "fromVersion": 1,
+      "toVersion": 2,
+      "changedStages": [
+        {
+          "stageId": "stage-1",
+          "changedFields": [
+            "activities",
+            "completionEvidence"
+          ],
+          "summary": "修改 activities、completionEvidence"
+        },
+        {
+          "stageId": "stage-2",
+          "changedFields": [
+            "activities",
+            "prerequisites",
+            "completionEvidence"
+          ],
+          "summary": "修改 activities、prerequisites、completionEvidence"
+        },
+        {
+          "stageId": "stage-3",
+          "changedFields": [
+            "activities",
+            "prerequisites",
+            "completionEvidence"
+          ],
+          "summary": "修改 activities、prerequisites、completionEvidence"
+        }
+      ],
+      "appliedIssueIds": [
+        "science-feedback-loop",
+        "general-specific-evidence",
+        "content-prerequisite-chain",
+        "science-reflection-transfer"
+      ]
+    }
+  ],
+  "evaluations": [
+    {
+      "dimensions": {
+        "profileAlignment": 5,
+        "goalAlignment": 5,
+        "resourceRelevance": 5,
+        "sequenceCoherence": 2,
+        "prerequisiteCorrectness": 2,
+        "feasibility": 5,
+        "cognitiveLoadAppropriateness": 4,
+        "scaffoldingQuality": 1,
+        "activeLearningQuality": 5,
+        "feedbackAndReflection": 3,
+        "motivationSupport": 5,
+        "explanationFaithfulness": 5,
+        "diversityOfResources": 4
+      },
+      "totalScore": 78,
+      "hallucinationRate": 0,
+      "hardFailures": []
+    },
+    {
+      "dimensions": {
+        "profileAlignment": 5,
+        "goalAlignment": 5,
+        "resourceRelevance": 5,
+        "sequenceCoherence": 4,
+        "prerequisiteCorrectness": 4,
+        "feasibility": 5,
+        "cognitiveLoadAppropriateness": 4,
+        "scaffoldingQuality": 5,
+        "activeLearningQuality": 5,
+        "feedbackAndReflection": 5,
+        "motivationSupport": 5,
+        "explanationFaithfulness": 5,
+        "diversityOfResources": 4
+      },
+      "totalScore": 94,
+      "hallucinationRate": 0,
+      "hardFailures": []
+    }
+  ],
+  "calls": [
+    {
+      "agent": "path-generator",
+      "startedAt": "2026-07-25T08:27:36.348Z",
+      "latencyMs": 1.29,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "retries": 0
+    },
+    {
+      "agent": "general-critic",
+      "startedAt": "2026-07-25T08:27:36.350Z",
+      "latencyMs": 1.25,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "retries": 0
+    },
+    {
+      "agent": "content-expert",
+      "startedAt": "2026-07-25T08:27:36.351Z",
+      "latencyMs": 0.42,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "retries": 0
+    },
+    {
+      "agent": "learning-scientist",
+      "startedAt": "2026-07-25T08:27:36.351Z",
+      "latencyMs": 0.31,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "retries": 0
+    },
+    {
+      "agent": "path-reviser",
+      "startedAt": "2026-07-25T08:27:36.375Z",
+      "latencyMs": 0.29,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "retries": 0
+    }
+  ],
+  "revisionCount": 1,
+  "stopReason": "quality_threshold",
+  "explanation": {
+    "summary": "这条 6 周路径把“理解传感器与控制的基础；完成一个会避障的小机器人”拆成 3 个可检查阶段，并控制在每周 3 小时的预算内。",
+    "whyThisPathFitsYou": [
+      "围绕兴趣：机器人、机械结构、动手实验",
+      "采用偏好方式：hands-on、project-based",
+      "线下资源优先匹配 徐汇区"
+    ],
+    "whyTheseResourcesWereSelected": [
+      "徐汇青少年机器人工作坊（模拟资源）支持：连接传感器与执行器、测试并改进避障规则",
+      "机器人传感器在线模拟器（模拟资源）支持：解释输入—规则—输出、用测试数据调整阈值"
+    ],
+    "whyThisOrderWasChosen": [
+      "从了解概念到完成作品",
+      "根据并行评审加入显式先修关系、反馈检查点与末段迁移反思"
+    ],
+    "learningPrinciplesUsed": [],
+    "profileMatches": [
+      "围绕兴趣：机器人、机械结构、动手实验",
+      "采用偏好方式：hands-on、project-based",
+      "线下资源优先匹配 徐汇区"
+    ],
+    "stageRationales": [
+      {
+        "stageId": "stage-1",
+        "rationale": "认识输入与输出先完成“用自己的话解释传感器、规则和马达之间的关系”，并以“认识输入与输出的可检查作品、代码、图表或观察记录”作为可检查证据。"
+      },
+      {
+        "stageId": "stage-2",
+        "rationale": "搭建并测试先完成“完成一个最小可运行搭建并收集测试结果”，并以“搭建并测试的可检查作品、代码、图表或观察记录”作为可检查证据。"
+      },
+      {
+        "stageId": "stage-3",
+        "rationale": "改进避障作品先完成“根据测试证据改进避障规则”，并以“改进避障作品的可检查作品、代码、图表或观察记录”作为可检查证据。"
+      }
+    ],
+    "principlesUsed": [],
+    "resourceRationales": [
+      {
+        "resourceId": "robotics-xuhui-workshop",
+        "rationale": "徐汇青少年机器人工作坊（模拟资源）支持：连接传感器与执行器、测试并改进避障规则"
+      },
+      {
+        "resourceId": "robotics-simulator",
+        "rationale": "机器人传感器在线模拟器（模拟资源）支持：解释输入—规则—输出、用测试数据调整阈值"
+      }
+    ],
+    "caveats": [
+      "资源目录为原型模拟数据，正式推荐前需核验开放时间、费用、名额与安全要求。"
+    ]
+  }
+}

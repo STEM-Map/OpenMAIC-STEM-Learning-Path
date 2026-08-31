@@ -71,8 +71,6 @@ next-env.d.ts
 /data/*
 !/data/learning-path/
 !/data/learning-path/activity-catalog.json
-!/data/learning-path/README.md
-/data/learning-path/activity-catalog.legacy.json
 /logs
 
 # docs
@@ -83,10 +81,14 @@ next-env.d.ts
 !/docs/learning-path/**
 !/docs/stem-path/
 !/docs/stem-path/**
-!/docs/deepseek-api-setup.md
 # Eval results
 eval/whiteboard-layout/results/
 eval/outline-language/results/
 
 # e2e screenshot artifacts
 e2e/screenshots/
+
+# local analysis and transfer artifacts
+.hallmark/
+app/graphify-out/
+openmaic补充.zip

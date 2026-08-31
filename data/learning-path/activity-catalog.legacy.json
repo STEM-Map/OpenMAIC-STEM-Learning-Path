@@ -1,0 +1,72 @@
+[
+  {
+    "id": "berkeley-summer-session",
+    "title": "University of California, Berkeley Summer Session",
+    "description": "暑期课程与海外大学学习体验。原始资料记录为 Summer Session D。",
+    "subjects": ["科学", "工程", "跨学科学习"],
+    "tags": ["summer-school", "university", "international"],
+    "deliveryMode": "offline",
+    "verificationStatus": "historical-unverified",
+    "sourceNote": "资料记录的参与时间为 2014 年 7—8 月；当前是否开放、课程与报名条件待核验。"
+  },
+  {
+    "id": "cambridge-development-seminar",
+    "title": "University of Cambridge Development Seminar",
+    "description": "以小组研讨、报告和学术发展为核心的学习活动。",
+    "subjects": ["科学", "工程", "研究方法"],
+    "tags": ["seminar", "presentation", "international"],
+    "deliveryMode": "offline",
+    "verificationStatus": "historical-unverified",
+    "sourceNote": "资料记录的参与时间为 2015 年 1—2 月；活动信息需向主办方复核。"
+  },
+  {
+    "id": "yale-summer-session",
+    "title": "Yale University Summer Session",
+    "description": "海外暑期课程与项目式学习体验。原始资料记录为 Summer Session B。",
+    "subjects": ["科学", "工程", "跨学科学习"],
+    "tags": ["summer-school", "project-based", "international"],
+    "deliveryMode": "offline",
+    "verificationStatus": "historical-unverified",
+    "sourceNote": "资料记录的参与时间为 2015 年 7—8 月；当前课程与资格要求待核验。"
+  },
+  {
+    "id": "organic-catalysis-lab-research",
+    "title": "有机不对称催化实验室科研训练",
+    "description": "围绕催化反应、实验设计、文献阅读和研究记录的实验室科研训练。",
+    "subjects": ["化学", "实验科学", "科研方法"],
+    "tags": ["laboratory", "research", "hands-on", "adult-supervision"],
+    "deliveryMode": "offline",
+    "verificationStatus": "historical-unverified",
+    "sourceNote": "来自资料中的科研经历；进入实验室及化学实验必须由机构和成人安全监管。"
+  },
+  {
+    "id": "student-innovation-project",
+    "title": "大学生创新项目：催化反应机理研究",
+    "description": "以问题定义、实验方案、数据记录、成果报告为主线的长期研究项目。",
+    "subjects": ["化学", "工程设计", "科研方法"],
+    "tags": ["project-based", "research", "data-analysis"],
+    "deliveryMode": "hybrid",
+    "verificationStatus": "historical-unverified",
+    "sourceNote": "来自资料中的 2015 年创新活动项目；项目当前状态待核验。"
+  },
+  {
+    "id": "rsc-publishing-workshop",
+    "title": "RSC Publishing Workshop",
+    "description": "围绕科学出版、学术交流和研究表达的专题工作坊。",
+    "subjects": ["化学", "科学传播", "研究方法"],
+    "tags": ["workshop", "academic-writing", "discussion"],
+    "deliveryMode": "offline",
+    "verificationStatus": "historical-unverified",
+    "sourceNote": "资料提及曾举办此工作坊；后续举办与开放情况待核验。"
+  },
+  {
+    "id": "academic-sharing-and-tutoring",
+    "title": "学业分享讲座与课程辅导",
+    "description": "通过同伴讲解、答疑和课后辅导巩固知识并获得反馈。",
+    "subjects": ["学习方法", "科学", "同伴学习"],
+    "tags": ["peer-learning", "discussion", "feedback"],
+    "deliveryMode": "offline",
+    "verificationStatus": "historical-unverified",
+    "sourceNote": "资料记载有多场分享和课程辅导；实际组织方、地点和参与条件待核验。"
+  }
+]

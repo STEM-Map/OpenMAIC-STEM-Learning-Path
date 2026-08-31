@@ -30,6 +30,16 @@ assets
 .vercel
 coverage
 logs
-data
 docs
 .claude
+.hallmark
+app/graphify-out
+openmaic补充.zip
+
+# Runtime learning-path catalog: include only the file required by the app.
+data
+!data/
+data/*
+!data/learning-path/
+data/learning-path/*
+!data/learning-path/activity-catalog.json

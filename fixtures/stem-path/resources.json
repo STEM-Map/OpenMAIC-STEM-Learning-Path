@@ -1,0 +1,103 @@
+[
+  {
+    "resourceId": "robotics-xuhui-workshop",
+    "title": "徐汇青少年机器人工作坊（模拟资源）",
+    "description": "使用低压模块完成传感器、马达与避障搭建，需成人或教师在场。",
+    "resourceType": "workshop",
+    "deliveryMode": "offline",
+    "subjects": ["机器人", "工程", "编程"],
+    "ageRange": { "min": 9, "max": 13 },
+    "learningOutcomes": ["连接传感器与执行器", "测试并改进避障规则"],
+    "location": { "name": "徐汇青少年活动点（模拟）", "district": "徐汇区" },
+    "duration": "每次 90 分钟",
+    "tags": ["hands-on", "project-based", "adult-supervision"]
+  },
+  {
+    "resourceId": "robotics-simulator",
+    "title": "机器人传感器在线模拟器（模拟资源）",
+    "description": "通过浏览器调整阈值并观察虚拟机器人反馈。",
+    "resourceType": "activity",
+    "deliveryMode": "online",
+    "subjects": ["机器人", "编程"],
+    "ageRange": { "min": 9, "max": 16 },
+    "learningOutcomes": ["解释输入—规则—输出", "用测试数据调整阈值"],
+    "duration": "45 分钟",
+    "tags": ["hands-on", "feedback"]
+  },
+  {
+    "resourceId": "ai-python-foundations",
+    "title": "Python 数据分析基础微课（模拟资源）",
+    "description": "使用小型 CSV 复习清洗、可视化和描述统计。",
+    "resourceType": "mooc",
+    "deliveryMode": "online",
+    "subjects": ["Python", "数据科学", "人工智能"],
+    "ageRange": { "min": 13, "max": 18 },
+    "prerequisites": ["Python 基础语法"],
+    "learningOutcomes": ["完成数据清洗", "解释可视化中的趋势"],
+    "duration": "4 小时",
+    "tags": ["video", "reading"]
+  },
+  {
+    "resourceId": "ai-mini-project",
+    "title": "城市数据分类小项目（模拟资源）",
+    "description": "用已匿名化的小型数据集完成训练、验证、误差分析和项目说明。",
+    "resourceType": "project",
+    "deliveryMode": "online",
+    "subjects": ["人工智能", "数据科学", "Python"],
+    "ageRange": { "min": 14, "max": 18 },
+    "prerequisites": ["Python 基础语法", "基础数据分析"],
+    "learningOutcomes": ["区分训练与验证", "解释一个简单模型的错误"],
+    "duration": "20 小时",
+    "tags": ["project-based", "feedback"]
+  },
+  {
+    "resourceId": "ml-concepts-lab",
+    "title": "机器学习概念互动实验（模拟资源）",
+    "description": "通过可视化控件探索特征、标签、过拟合和验证。",
+    "resourceType": "activity",
+    "deliveryMode": "online",
+    "subjects": ["人工智能", "数据科学"],
+    "ageRange": { "min": 13, "max": 18 },
+    "learningOutcomes": ["解释监督学习基本术语", "识别过拟合迹象"],
+    "duration": "2 小时",
+    "tags": ["hands-on", "video"]
+  },
+  {
+    "resourceId": "xuhui-ecology-walk",
+    "title": "徐汇社区生态观察路线（模拟资源）",
+    "description": "在成人陪同下完成 60 分钟城市植物、昆虫与人类活动观察。",
+    "resourceType": "activity",
+    "deliveryMode": "offline",
+    "subjects": ["环境科学", "生态学"],
+    "ageRange": { "min": 10, "max": 16 },
+    "learningOutcomes": ["使用观察表记录证据", "区分观察与推断"],
+    "location": { "name": "徐汇社区绿地（模拟）", "district": "徐汇区" },
+    "duration": "60 分钟",
+    "tags": ["field-visit", "hands-on", "adult-supervision"]
+  },
+  {
+    "resourceId": "environment-observation-kit",
+    "title": "城市环境观察工具包（模拟资源）",
+    "description": "提供观察表、照片标注模板和无需化学试剂的安全测量活动。",
+    "resourceType": "activity",
+    "deliveryMode": "hybrid",
+    "subjects": ["环境科学", "生态学"],
+    "ageRange": { "min": 10, "max": 16 },
+    "learningOutcomes": ["提出可观察问题", "整理并比较观察记录"],
+    "duration": "每次 30–60 分钟",
+    "tags": ["hands-on", "reading"]
+  },
+  {
+    "resourceId": "environment-story-project",
+    "title": "社区环境数据故事项目（模拟资源）",
+    "description": "把观察记录转化为图表、结论与一页建议。",
+    "resourceType": "project",
+    "deliveryMode": "hybrid",
+    "subjects": ["环境科学", "数据素养"],
+    "ageRange": { "min": 11, "max": 18 },
+    "prerequisites": ["至少一次结构化观察"],
+    "learningOutcomes": ["用证据支持结论", "向同伴说明限制"],
+    "duration": "3 小时",
+    "tags": ["project-based", "discussion", "reflection"]
+  }
+]

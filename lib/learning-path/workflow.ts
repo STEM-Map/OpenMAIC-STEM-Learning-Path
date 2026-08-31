@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { tryParseJson } from '@/lib/generation/json-repair';
 
 export const learningResourceSchema = z.object({
   id: z.string().min(1),
@@ -296,10 +297,18 @@ Reviews: ${JSON.stringify(reviews)}
 Return ONLY JSON matching: {"title":string,"summary":string,"stages":[{"id":string,"title":string,"objective":string,"activities":string[],"evidence":string[],"estimatedHours":number,"prerequisites":string[]}]}.`;
 }
 
-export function parseModelJson(text: string, schema: typeof pathSchema): LearningPath {
+export function parseModelValue(text: string): unknown {
   const cleaned = text
     .trim()
     .replace(/^```(?:json)?\s*/, '')
     .replace(/\s*```$/, '');
-  return schema.parse(JSON.parse(cleaned));
+  const parsed = tryParseJson<unknown>(cleaned);
+  if (parsed === null) {
+    throw new SyntaxError('模型返回的内容无法解析为完整 JSON，请重新生成');
+  }
+  return parsed;
+}
+
+export function parseModelJson(text: string, schema: typeof pathSchema): LearningPath {
+  return schema.parse(parseModelValue(text));
 }

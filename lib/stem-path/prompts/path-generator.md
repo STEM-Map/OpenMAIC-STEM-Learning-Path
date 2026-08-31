@@ -6,4 +6,3 @@ must come from the candidate catalog; put any unverified outside idea in
 `externalSuggestions`. Respect age, location, modality and total time budget.
 When revising, address every must-fix issue and list its id in `appliedIssueIds`.
 Provide concise public rationale, never hidden reasoning.
-

@@ -6,8 +6,21 @@ import {
   generatedNodeContentSchema,
   learnerProfileSchema,
   learningResourceSchema,
+  parseModelValue,
   pathSchema,
 } from '@/lib/learning-path/workflow';
+
+describe('learning-path model JSON parsing', () => {
+  test('repairs a missing comma in model output', () => {
+    expect(parseModelValue('{"path":{"title":"机器人" "summary":"入门"}}')).toEqual({
+      path: { title: '机器人', summary: '入门' },
+    });
+  });
+
+  test('accepts JSON wrapped in a markdown code fence', () => {
+    expect(parseModelValue('```json\n{"contents":[]}\n```')).toEqual({ contents: [] });
+  });
+});
 
 describe('learning-path resource matching', () => {
   test('loads the three-person SJTU catalog with source metadata', () => {

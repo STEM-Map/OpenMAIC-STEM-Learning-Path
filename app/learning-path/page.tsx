@@ -1,28 +1,44 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  ArrowRight,
+  Atom,
   BookOpen,
   CheckCircle2,
   Clock3,
+  Cpu,
   Database,
   ExternalLink,
+  FlaskConical,
   Loader2,
+  MapPin,
   RefreshCw,
+  Rocket,
   Route as RouteIcon,
+  ShieldCheck,
   Sparkles,
   Target,
-  Video,
 } from 'lucide-react';
 import type { FinalLearningPath, LearnerProfile, PathStage } from '@/lib/learning-path/workflow';
-import { useSettingsStore } from '@/lib/store/settings';
 import { getCurrentModelConfig } from '@/lib/utils/model-config';
 import { LearningCompanion } from '@/components/learning-path/learning-companion';
+import { VideoPack } from '@/components/learning-path/video-pack';
+import styles from './learning-path.module.css';
+
+interface LearningPathSelections {
+  age?: string;
+  subject?: string;
+  goal?: string;
+  style?: string;
+}
 
 interface LearningPathRequest {
   requirement: string;
+  selections?: LearningPathSelections;
   profile: LearnerProfile;
   mode: 'learning-science' | 'baseline';
 }
@@ -47,281 +63,207 @@ interface CachedLearningPath {
   metadata: LearningPathMetadata | null;
 }
 
-type VideoState =
-  | { status: 'idle' }
-  | { status: 'loading' }
-  | { status: 'ready'; url: string }
-  | { status: 'error'; message: string };
-
 const LOADING_MESSAGES = [
-  '正在分析你的 STEM 学习目标…',
-  '正在生成循序渐进的学习节点…',
-  '正在用资料库逐一匹配学习资源…',
-  '正在为缺少资源的节点补充 AI 学习内容…',
-  '正在检查前置关系、练习与学习成果…',
+  '正在分析你的年龄、学科与学习目标…',
+  '正在铺设循序渐进的学习路线…',
+  '正在从上海交通大学资源目录中寻找合适内容…',
+  '正在为每一站准备活动与完成标准…',
+  '正在进行最后的安全与可行性检查…',
 ];
 
-function StageCard({
-  stage,
-  index,
-  total,
-  videoState,
-  onGenerateVideo,
-}: {
-  stage: PathStage;
-  index: number;
-  total: number;
-  videoState: VideoState;
-  onGenerateVideo: (stage: PathStage) => void;
-}) {
-  const settings = useSettingsStore();
-  const videoConfig = settings.videoProvidersConfig?.[settings.videoProviderId];
-  const canGenerateVideo = Boolean(
-    settings.videoGenerationEnabled && (videoConfig?.apiKey || videoConfig?.isServerConfigured),
-  );
+const stageIcons = [Atom, Cpu, FlaskConical, Rocket];
+
+function StageCard({ stage, index }: { stage: PathStage; index: number }) {
+  const MarkerIcon = stageIcons[index % stageIcons.length];
   const fromCatalog = stage.resources.length > 0;
+  const stageText = [stage.title, stage.objective, ...stage.activities].join(' ');
+  const stageNeedsSafety = /化学|实验室|实验|试剂|反应/.test(stageText);
 
   return (
-    <article className="relative rounded-3xl border border-white/10 bg-slate-900/75 p-5 shadow-2xl shadow-black/10 backdrop-blur sm:p-7">
-      <div className="absolute -left-[3.2rem] top-6 hidden h-10 w-10 items-center justify-center rounded-full border border-violet-400/50 bg-violet-500 text-sm font-bold text-white shadow-lg shadow-violet-500/30 sm:flex">
-        {index + 1}
+    <li id={`stage-${stage.id}`} className={styles.stage} data-tone={index % 4}>
+      <div className={styles.routeMarker} aria-hidden="true">
+        <span>{index + 1}</span>
+        <MarkerIcon />
       </div>
 
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0 flex-1">
-          <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-violet-300">
-            学习节点 {index + 1} / {total}
-          </p>
-          <h2 className="text-xl font-semibold text-white sm:text-2xl">{stage.title}</h2>
-          <p className="mt-3 leading-7 text-slate-300">{stage.objective}</p>
-        </div>
-        <div className="flex items-center gap-2 rounded-full bg-white/5 px-3 py-2 text-sm text-slate-300">
-          <Clock3 className="h-4 w-4" />
-          {stage.estimatedHours} 小时
-        </div>
-      </div>
-
-      {stage.prerequisites.length > 0 && (
-        <p className="mt-4 text-sm text-slate-400">前置节点：{stage.prerequisites.join('、')}</p>
-      )}
-
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <section className="rounded-2xl bg-white/[0.04] p-4">
-          <h3 className="flex items-center gap-2 font-medium text-slate-100">
-            <BookOpen className="h-4 w-4 text-cyan-300" /> 学习活动
-          </h3>
-          <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-300">
-            {stage.activities.map((activity) => (
-              <li key={activity} className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-300" />
-                {activity}
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className="rounded-2xl bg-white/[0.04] p-4">
-          <h3 className="flex items-center gap-2 font-medium text-slate-100">
-            <CheckCircle2 className="h-4 w-4 text-emerald-300" /> 完成标志
-          </h3>
-          <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-300">
-            {stage.evidence.map((item) => (
-              <li key={item} className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-300" />
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-
-      <section className="mt-6 rounded-2xl border border-white/10 bg-slate-950/55 p-4 sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="flex items-center gap-2 font-semibold text-white">
-            {fromCatalog ? (
-              <Database className="h-5 w-5 text-emerald-300" />
-            ) : (
-              <Sparkles className="h-5 w-5 text-violet-300" />
-            )}
-            {fromCatalog ? '资料库匹配资源' : 'AI 补充学习内容'}
-          </h3>
-          <span
-            className={`rounded-full px-3 py-1 text-xs font-medium ${
-              fromCatalog
-                ? 'bg-emerald-400/10 text-emerald-200'
-                : 'bg-violet-400/10 text-violet-200'
-            }`}
-          >
-            {fromCatalog ? `已匹配 ${stage.resources.length} 项` : '资料库暂无匹配'}
+      <article className={styles.stageCard}>
+        <header className={styles.stageHeader}>
+          <div>
+            <p>
+              第 {index + 1} 站 ·{' '}
+              {index === 0
+                ? '热身出发'
+                : index === 1
+                  ? '发现规律'
+                  : index === 2
+                    ? '动手挑战'
+                    : '作品冲刺'}
+            </p>
+            <h2>{stage.title}</h2>
+          </div>
+          <span className={styles.stageDuration}>
+            <Clock3 size={15} /> 大约 {stage.estimatedHours}&nbsp;小时
           </span>
-        </div>
+        </header>
 
-        {fromCatalog ? (
-          <div className="mt-4 space-y-3">
-            {stage.resources.map((resource) => {
-              const sourceUrls = [
-                ...(resource.sourceUrls ?? []),
-                ...(resource.sourceUrl ? [resource.sourceUrl] : []),
-              ].filter((url, index, values) => values.indexOf(url) === index);
-              const requiresConfirmation =
-                resource.availabilityStatus === 'requires-confirmation' ||
-                resource.verificationStatus === 'historical-unverified';
-              return (
-                <div
-                  key={resource.id}
-                  className="rounded-xl border border-emerald-300/10 bg-emerald-300/[0.04] p-4"
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <h4 className="font-medium text-emerald-100">{resource.title}</h4>
-                      <p className="mt-1 text-sm leading-6 text-slate-300">
-                        {resource.description}
-                      </p>
-                    </div>
-                    {sourceUrls[0] && (
-                      <a
-                        href={sourceUrls[0]}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="inline-flex items-center gap-1 text-sm text-cyan-300 hover:text-cyan-200"
-                      >
-                        打开资源 <ExternalLink className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                  </div>
-                  {(resource.organizer || resource.schedule || resource.location) && (
-                    <dl className="mt-3 grid gap-2 rounded-lg bg-black/10 p-3 text-xs text-slate-300 sm:grid-cols-2">
-                      {resource.organizer && (
-                        <div>
-                          <dt className="text-slate-500">学院/机构</dt>
-                          <dd className="mt-0.5">{resource.organizer}</dd>
-                        </div>
-                      )}
-                      {resource.schedule && (
-                        <div>
-                          <dt className="text-slate-500">时间</dt>
-                          <dd className="mt-0.5">{resource.schedule}</dd>
-                        </div>
-                      )}
-                      {resource.location && (
-                        <div className="sm:col-span-2">
-                          <dt className="text-slate-500">地点/平台</dt>
-                          <dd className="mt-0.5">{resource.location}</dd>
-                        </div>
-                      )}
-                    </dl>
-                  )}
-                  <p className="mt-3 text-xs leading-5 text-slate-400">
-                    匹配依据：{resource.matchReasons.join('；')}
-                  </p>
-                  {sourceUrls.length > 1 && (
-                    <div className="mt-2 flex flex-wrap gap-3 text-xs">
-                      {sourceUrls.map((url, index) => (
-                        <a
-                          key={url}
-                          href={url}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-cyan-300 hover:text-cyan-200"
-                        >
-                          资源链接 {index + 1}
-                        </a>
-                      ))}
-                    </div>
-                  )}
-                  {sourceUrls.length === 0 && (
-                    <p className="mt-2 text-xs text-slate-500">原始资料未提供直达网址。</p>
-                  )}
-                  <p
-                    className={`mt-2 text-xs ${requiresConfirmation ? 'text-amber-300/90' : 'text-emerald-300/80'}`}
-                  >
-                    {requiresConfirmation ? '使用前需确认当前开放状态' : '信息来自原始资料'}
-                    {resource.sourceNote ? `；${resource.sourceNote}` : ''}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-        ) : stage.generatedContent ? (
-          <div className="mt-4 space-y-5">
-            <div>
-              <p className="leading-7 text-slate-200">{stage.generatedContent.summary}</p>
-              <p className="mt-3 rounded-xl bg-violet-400/[0.06] p-3 text-sm leading-6 text-violet-100">
-                学习建议：{stage.generatedContent.learningGuidance}
-              </p>
-            </div>
-            <div className="grid gap-4 md:grid-cols-2">
-              <div>
-                <h4 className="text-sm font-medium text-slate-100">关键知识点</h4>
-                <ul className="mt-2 space-y-2 text-sm leading-6 text-slate-300">
-                  {stage.generatedContent.keyPoints.map((point) => (
-                    <li key={point} className="flex gap-2">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-violet-300" />
-                      {point}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="rounded-xl bg-white/[0.04] p-4">
-                <h4 className="text-sm font-medium text-slate-100">实践任务</h4>
-                <p className="mt-2 text-sm leading-6 text-slate-300">
-                  {stage.generatedContent.practiceTask}
-                </p>
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-fuchsia-300/10 bg-fuchsia-300/[0.04] p-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h4 className="flex items-center gap-2 font-medium text-fuchsia-100">
-                    <Video className="h-4 w-4" /> {stage.generatedContent.videoTitle}
-                  </h4>
-                  <p className="mt-1 text-xs text-slate-400">AI 已准备好短视频脚本与画面提示词</p>
-                </div>
-                <button
-                  type="button"
-                  disabled={!canGenerateVideo || videoState.status === 'loading'}
-                  onClick={() => onGenerateVideo(stage)}
-                  className="inline-flex items-center gap-2 rounded-full bg-fuchsia-500 px-4 py-2 text-sm font-medium text-white transition hover:bg-fuchsia-400 disabled:cursor-not-allowed disabled:bg-slate-700 disabled:text-slate-400"
-                >
-                  {videoState.status === 'loading' ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : (
-                    <Video className="h-4 w-4" />
-                  )}
-                  生成节点视频
-                </button>
-              </div>
-              {!canGenerateVideo && (
-                <p className="mt-3 text-xs leading-5 text-amber-300/90">
-                  尚未启用并配置视频生成服务；当前先提供可直接使用的视频脚本。
-                </p>
-              )}
-              {videoState.status === 'error' && (
-                <p className="mt-3 text-xs text-rose-300">{videoState.message}</p>
-              )}
-              {videoState.status === 'ready' && (
-                <video
-                  controls
-                  preload="metadata"
-                  src={videoState.url}
-                  className="mt-4 aspect-video w-full rounded-xl bg-black"
-                />
-              )}
-              <details className="mt-4 text-sm text-slate-300">
-                <summary className="cursor-pointer text-fuchsia-200">查看 60–90 秒视频脚本</summary>
-                <p className="mt-3 whitespace-pre-wrap leading-6">
-                  {stage.generatedContent.videoScript}
-                </p>
-              </details>
-            </div>
-          </div>
-        ) : (
-          <p className="mt-4 text-sm text-amber-300">
-            该节点暂未获得资料库资源或 AI 补充内容，请重试生成。
+        <p className={styles.objective}>{stage.objective}</p>
+        {stage.prerequisites.length > 0 && (
+          <p className={styles.prerequisites}>
+            <ArrowRight size={14} aria-hidden="true" /> 完成本阶段前，建议先掌握：
+            {stage.prerequisites.join('、')}
           </p>
         )}
-      </section>
-    </article>
+
+        <div className={styles.studyGrid}>
+          <section className={styles.studySection}>
+            <h3>
+              <BookOpen size={17} /> 这一站怎么玩
+            </h3>
+            <ul className={styles.list}>
+              {stage.activities.map((activity) => (
+                <li key={activity}>{activity}</li>
+              ))}
+            </ul>
+          </section>
+          <section className={styles.studySection}>
+            <h3>
+              <CheckCircle2 size={17} /> 过关挑战
+            </h3>
+            <ul className={styles.list}>
+              {stage.evidence.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        </div>
+
+        {stageNeedsSafety && (
+          <p className={styles.safetyNotice}>
+            <ShieldCheck size={17} aria-hidden="true" />
+            涉及化学、实验室或器材操作时，须由成人或专业机构现场监管，并遵守场地安全规范。
+          </p>
+        )}
+
+        <details className={styles.source}>
+          <summary className={styles.sourceHeader}>
+            <h3>
+              {fromCatalog ? <Database size={18} /> : <Sparkles size={18} />}
+              探索补给站
+            </h3>
+            <span>
+              {fromCatalog ? `${stage.resources.length} 份真实资源` : '学习包与视频大纲'}
+              <ArrowRight size={16} aria-hidden="true" />
+            </span>
+          </summary>
+
+          <div className={styles.sourceBody}>
+            {fromCatalog ? (
+              <div className={styles.resources}>
+                {stage.resources.map((resource) => {
+                  const sourceUrls = [
+                    ...(resource.sourceUrls ?? []),
+                    ...(resource.sourceUrl ? [resource.sourceUrl] : []),
+                  ].filter((url, linkIndex, values) => values.indexOf(url) === linkIndex);
+                  const requiresConfirmation =
+                    resource.availabilityStatus === 'requires-confirmation' ||
+                    resource.verificationStatus === 'historical-unverified';
+                  const needsSafety =
+                    stageNeedsSafety ||
+                    /化学|实验室|实验|试剂|反应/.test(
+                      [resource.title, resource.description, ...resource.subjects].join(' '),
+                    );
+
+                  return (
+                    <article key={resource.id} className={styles.resource}>
+                      <div className={styles.resourceMain}>
+                        <div className={styles.resourceTitleRow}>
+                          <h4>{resource.title}</h4>
+                          {sourceUrls[0] && (
+                            <a
+                              href={sourceUrls[0]}
+                              target="_blank"
+                              rel="noreferrer"
+                              className={styles.resourceLink}
+                            >
+                              查看来源 <ExternalLink size={14} />
+                            </a>
+                          )}
+                        </div>
+                        <p>{resource.description}</p>
+                        <p className={styles.matchReason}>
+                          <Target size={15} aria-hidden="true" />
+                          <span>匹配依据：{resource.matchReasons.join('；')}</span>
+                        </p>
+                        <p
+                          className={styles.verification}
+                          data-status={requiresConfirmation ? 'warning' : 'verified'}
+                        >
+                          {requiresConfirmation ? '使用前请确认当前开放状态' : '信息来自原始资料'}
+                          {resource.sourceNote ? `；${resource.sourceNote}` : ''}
+                        </p>
+                        {needsSafety && (
+                          <p className={styles.verification} data-status="warning">
+                            实验活动必须在成人或专业机构监管下开展。
+                          </p>
+                        )}
+                      </div>
+
+                      {(resource.organizer || resource.schedule || resource.location) && (
+                        <dl className={styles.resourceMeta}>
+                          {resource.organizer && (
+                            <div>
+                              <dt>机构</dt>
+                              <dd>{resource.organizer}</dd>
+                            </div>
+                          )}
+                          {resource.schedule && (
+                            <div>
+                              <dt>时间</dt>
+                              <dd>{resource.schedule}</dd>
+                            </div>
+                          )}
+                          {resource.location && (
+                            <div>
+                              <dt>地点</dt>
+                              <dd>{resource.location}</dd>
+                            </div>
+                          )}
+                        </dl>
+                      )}
+                    </article>
+                  );
+                })}
+              </div>
+            ) : stage.generatedContent ? (
+              <div className={styles.generated}>
+                <p>{stage.generatedContent.summary}</p>
+                <p className={styles.guidance}>
+                  <Sparkles size={16} aria-hidden="true" />
+                  <span>伙伴提示：{stage.generatedContent.learningGuidance}</span>
+                </p>
+                <div className={styles.generatedGrid}>
+                  <section>
+                    <h4>要带走的本领</h4>
+                    <ul className={styles.list}>
+                      {stage.generatedContent.keyPoints.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
+                  </section>
+                  <section>
+                    <h4>动手挑战</h4>
+                    <p>{stage.generatedContent.practiceTask}</p>
+                  </section>
+                </div>
+                <VideoPack content={stage.generatedContent} />
+              </div>
+            ) : (
+              <p className={styles.errorMessage}>本阶段暂时没有可用资料，请重新规划学习路径。</p>
+            )}
+          </div>
+        </details>
+      </article>
+    </li>
   );
 }
 
@@ -332,7 +274,6 @@ export default function LearningPathPage() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [loadingIndex, setLoadingIndex] = useState(0);
-  const [videos, setVideos] = useState<Record<string, VideoState>>({});
   const hasStartedRef = useRef(false);
 
   const totalHours = useMemo(
@@ -389,7 +330,7 @@ export default function LearningPathPage() {
     try {
       const raw = sessionStorage.getItem('stemLearningPathRequest');
       if (!raw) {
-        setError('没有找到学习目标，请返回首页输入你想学习的 STEM 主题。');
+        setError('没有找到评估结果，请返回首页完成四道选择题。');
         setIsLoading(false);
         return;
       }
@@ -407,7 +348,7 @@ export default function LearningPathPage() {
       }
       void generatePath(parsed);
     } catch {
-      setError('学习目标读取失败，请返回首页重新输入。');
+      setError('评估结果读取失败，请返回首页重新选择。');
       setIsLoading(false);
     }
   }, [generatePath]);
@@ -421,177 +362,174 @@ export default function LearningPathPage() {
     return () => window.clearInterval(timer);
   }, [isLoading]);
 
-  const generateVideo = async (stage: PathStage) => {
-    if (!stage.generatedContent) return;
-    const settings = useSettingsStore.getState();
-    const config = settings.videoProvidersConfig?.[settings.videoProviderId];
-    setVideos((current) => ({ ...current, [stage.id]: { status: 'loading' } }));
-    try {
-      const response = await fetch('/api/generate/video', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-video-provider': settings.videoProviderId,
-          'x-video-model': settings.videoModelId,
-          'x-api-key': config?.apiKey || '',
-          'x-base-url': config?.baseUrl || '',
-        },
-        body: JSON.stringify({
-          prompt: stage.generatedContent.videoPrompt,
-          duration: 5,
-          aspectRatio: '16:9',
-          resolution: '720p',
-        }),
-      });
-      const data = (await response.json()) as {
-        success?: boolean;
-        result?: { url?: string };
-        error?: string;
-      };
-      if (!response.ok || !data.success || !data.result?.url) {
-        throw new Error(data.error || '视频生成失败');
-      }
-      setVideos((current) => ({
-        ...current,
-        [stage.id]: { status: 'ready', url: data.result!.url! },
-      }));
-    } catch (cause) {
-      setVideos((current) => ({
-        ...current,
-        [stage.id]: {
-          status: 'error',
-          message: cause instanceof Error ? cause.message : '视频生成失败',
-        },
-      }));
-    }
-  };
-
   return (
-    <main className="min-h-screen bg-[#050b1d] text-white">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_top,_rgba(99,102,241,0.18),_transparent_38%),radial-gradient(circle_at_80%_60%,_rgba(168,85,247,0.12),_transparent_35%)]" />
-      <div className="relative mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-12">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-slate-300 hover:bg-white/10 hover:text-white"
-        >
-          <ArrowLeft className="h-4 w-4" /> 返回首页
+    <main className={styles.page}>
+      <nav className={styles.topbar} aria-label="页面导航">
+        <Link href="/" className={styles.brandLink}>
+          <span className={styles.brandMark}>
+            <Image
+              src="/learning-path/sjtu-logo-official-red.png"
+              alt="上海交通大学"
+              width={4283}
+              height={1408}
+              priority
+            />
+          </span>
+          <span>
+            <strong>上海交通大学 STEM 学习路径</strong>
+            <small>SJTU PERSONAL JOURNEY</small>
+          </span>
         </Link>
+        <Link href="/" className={styles.backLink}>
+          <ArrowLeft size={16} /> 修改选择
+        </Link>
+      </nav>
 
-        {isLoading && (
-          <section className="flex min-h-[70vh] flex-col items-center justify-center text-center">
-            <div className="relative flex h-24 w-24 items-center justify-center rounded-3xl border border-violet-300/20 bg-violet-400/10">
-              <RouteIcon className="h-11 w-11 text-violet-300" />
-              <Loader2 className="absolute -right-2 -top-2 h-7 w-7 animate-spin text-cyan-300" />
-            </div>
-            <h1 className="mt-8 text-2xl font-semibold sm:text-3xl">正在构建完整 STEM 学习路径</h1>
-            <p className="mt-4 text-slate-300">{LOADING_MESSAGES[loadingIndex]}</p>
-            <p className="mt-2 max-w-xl text-sm leading-6 text-slate-500">
-              系统会生成多个有前置关系的学习节点，并逐项核对资料库；这个过程可能需要几分钟。
-            </p>
-          </section>
-        )}
+      {isLoading && (
+        <section className={styles.loading} aria-live="polite">
+          <div className={styles.loadingScene} aria-hidden="true">
+            <RouteIcon />
+            <span />
+            <Loader2 className="animate-spin" />
+          </div>
+          <p>路径生成中</p>
+          <h1>正在为你铺设一条独特的 STEM 探索路线</h1>
+          <strong>{LOADING_MESSAGES[loadingIndex]}</strong>
+          <span>系统会逐项核对学习活动与资源，通常需要一到几分钟。</span>
+        </section>
+      )}
 
-        {!isLoading && error && (
-          <section className="mx-auto mt-20 max-w-xl rounded-3xl border border-rose-300/15 bg-slate-900/80 p-8 text-center">
-            <h1 className="text-2xl font-semibold">学习路径暂时没有生成成功</h1>
-            <p className="mt-4 break-words text-sm leading-6 text-rose-200">{error}</p>
-            <div className="mt-7 flex flex-wrap justify-center gap-3">
-              {request && (
-                <button
-                  type="button"
-                  onClick={() => void generatePath(request)}
-                  className="inline-flex items-center gap-2 rounded-full bg-violet-500 px-5 py-2.5 font-medium hover:bg-violet-400"
-                >
-                  <RefreshCw className="h-4 w-4" /> 重新生成
-                </button>
+      {!isLoading && error && (
+        <section className={styles.errorPanel} role="alert">
+          <RouteIcon aria-hidden="true" />
+          <p>路线暂时中断</p>
+          <h1>学习路径没有生成成功</h1>
+          <span className={styles.errorMessage}>{error}</span>
+          <div className={styles.errorActions}>
+            {request && (
+              <button type="button" onClick={() => void generatePath(request)}>
+                <RefreshCw size={16} /> 重新生成
+              </button>
+            )}
+            <Link href="/">返回修改选择</Link>
+          </div>
+        </section>
+      )}
+
+      {!isLoading && path && (
+        <div className={styles.content}>
+          <header className={styles.hero}>
+            <div className={styles.heroCopy}>
+              <p>
+                <RouteIcon size={17} /> 校园探险地图已经铺好
+              </p>
+              <h1>{path.title}</h1>
+              <span>{path.summary}</span>
+              {request?.selections && (
+                <ul className={styles.selectionTags} aria-label="评估选择">
+                  {Object.values(request.selections)
+                    .filter(Boolean)
+                    .map((selection) => (
+                      <li key={selection}>{selection}</li>
+                    ))}
+                </ul>
               )}
-              <Link
-                href="/"
-                className="rounded-full border border-white/15 px-5 py-2.5 text-slate-200 hover:bg-white/10"
-              >
-                修改学习目标
-              </Link>
             </div>
-          </section>
-        )}
 
-        {!isLoading && path && (
-          <>
-            <header className="mt-10 rounded-[2rem] border border-violet-300/15 bg-gradient-to-br from-violet-500/15 to-cyan-400/5 p-6 sm:p-9">
-              <p className="flex items-center gap-2 text-sm font-medium text-violet-200">
-                <RouteIcon className="h-4 w-4" /> 你的完整 STEM 学习路径
-              </p>
-              <h1 className="mt-4 text-3xl font-bold tracking-tight sm:text-5xl">{path.title}</h1>
-              <p className="mt-5 max-w-3xl text-base leading-7 text-slate-300 sm:text-lg">
-                {path.summary}
-              </p>
-              <div className="mt-7 grid gap-3 sm:grid-cols-4">
-                <div className="rounded-2xl bg-white/[0.05] p-4">
-                  <p className="text-2xl font-semibold">{path.stages.length}</p>
-                  <p className="mt-1 text-xs text-slate-400">学习节点</p>
+            <dl className={styles.facts}>
+              {[
+                { value: path.stages.length, label: '学习站点' },
+                { value: totalHours, label: '预计小时' },
+                { value: metadata?.matchedNodeCount ?? 0, label: '资源匹配' },
+                { value: metadata?.generatedNodeCount ?? 0, label: '补充学习包' },
+              ].map((item) => (
+                <div key={item.label}>
+                  <dd>{item.value}</dd>
+                  <dt>{item.label}</dt>
                 </div>
-                <div className="rounded-2xl bg-white/[0.05] p-4">
-                  <p className="text-2xl font-semibold">{totalHours}</p>
-                  <p className="mt-1 text-xs text-slate-400">预计总小时</p>
-                </div>
-                <div className="rounded-2xl bg-emerald-400/[0.07] p-4">
-                  <p className="text-2xl font-semibold text-emerald-200">
-                    {metadata?.matchedNodeCount ?? 0}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">资料库匹配节点</p>
-                </div>
-                <div className="rounded-2xl bg-violet-400/[0.07] p-4">
-                  <p className="text-2xl font-semibold text-violet-200">
-                    {metadata?.generatedNodeCount ?? 0}
-                  </p>
-                  <p className="mt-1 text-xs text-slate-400">AI 补充节点</p>
-                </div>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {path.designPrinciples.map((principle) => (
-                  <span
-                    key={principle}
-                    className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-300"
-                  >
-                    {principle}
-                  </span>
-                ))}
-              </div>
-            </header>
-
-            <div className="relative mt-10 space-y-6 sm:ml-12">
-              <div className="absolute bottom-8 -left-8 top-8 hidden w-px bg-gradient-to-b from-violet-400 via-cyan-300/50 to-transparent sm:block" />
-              {path.stages.map((stage, index) => (
-                <StageCard
-                  key={stage.id}
-                  stage={stage}
-                  index={index}
-                  total={path.stages.length}
-                  videoState={videos[stage.id] ?? { status: 'idle' }}
-                  onGenerateVideo={(item) => void generateVideo(item)}
-                />
               ))}
-            </div>
+            </dl>
 
-            <footer className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5">
-              <p className="flex items-center gap-2 text-sm text-slate-300">
-                <Target className="h-4 w-4 text-cyan-300" />
-                路径已按前置关系排序；建议完成每个节点的“完成标志”后再进入下一节点。
+            <figure className={styles.heroPhoto}>
+              <Image
+                src="/learning-path/sjtu-campus-cartoon-v2.png"
+                alt="以上海交通大学庙门为原型的校园 STEM 探险插画"
+                width={1536}
+                height={1024}
+                priority
+              />
+              <figcaption>
+                <MapPin size={15} aria-hidden="true" /> 从上海交通大学校园出发
+              </figcaption>
+            </figure>
+          </header>
+
+          <nav className={styles.stageNavigator} aria-label="学习节点快捷导航">
+            <div className={styles.navigatorHeading}>
+              <RouteIcon aria-hidden="true" />
+              <div>
+                <p>先看看整张地图</p>
+                <h2>{path.stages.length} 个学习节点，点击就能直达</h2>
+                <span>也可以继续向下滑，一站一站完整探索。</span>
+              </div>
+            </div>
+            <ol className={styles.navigatorList}>
+              {path.stages.map((stage, index) => {
+                const NavigatorIcon = stageIcons[index % stageIcons.length];
+                return (
+                  <li key={stage.id}>
+                    <a href={`#stage-${stage.id}`}>
+                      <span className={styles.navigatorNumber}>0{index + 1}</span>
+                      <NavigatorIcon aria-hidden="true" />
+                      <strong>{stage.title}</strong>
+                      <small>{stage.objective}</small>
+                      <ArrowRight aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ol>
+          </nav>
+
+          <figure className={styles.campusInterlude}>
+            <Image
+              src="/learning-path/sjtu-campus-spring.jpg"
+              alt="上海交通大学校园春日实景"
+              width={1920}
+              height={530}
+            />
+            <figcaption>
+              <strong>饮水思源，爱国荣校</strong>
+              <span>把好奇心带进校园，把每一步都变成看得见的作品。</span>
+            </figcaption>
+          </figure>
+
+          <ol className={styles.stages}>
+            {path.stages.map((stage, index) => (
+              <StageCard key={stage.id} stage={stage} index={index} />
+            ))}
+          </ol>
+
+          <footer className={styles.pathFooter}>
+            <div>
+              <MapPin aria-hidden="true" />
+              <p>
+                <strong>饮水思源，探索未来</strong>
+                资源信息可能随时间变化，参与活动前请通过来源页面确认开放时间、费用、名额和安全要求。
               </p>
+            </div>
+            <div className={styles.footerActions}>
+              <Link href="/">修改选择</Link>
               {request && (
-                <button
-                  type="button"
-                  onClick={() => void generatePath(request)}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm hover:bg-white/10"
-                >
-                  <RefreshCw className="h-4 w-4" /> 重新规划
+                <button type="button" onClick={() => void generatePath(request)}>
+                  <RefreshCw size={16} /> 重新规划
                 </button>
               )}
-            </footer>
-            <LearningCompanion path={path} />
-          </>
-        )}
-      </div>
+            </div>
+          </footer>
+          <LearningCompanion path={path} />
+        </div>
+      )}
     </main>
   );
 }

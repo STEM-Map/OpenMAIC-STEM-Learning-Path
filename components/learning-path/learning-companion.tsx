@@ -1,9 +1,10 @@
 'use client';
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { Bot, ChevronDown, Loader2, MessageCircle, Send, Sparkles, X } from 'lucide-react';
+import { Bot, Loader2, MessageCircle, Send, X } from 'lucide-react';
 import type { FinalLearningPath } from '@/lib/learning-path/workflow';
 import { getCurrentModelConfig } from '@/lib/utils/model-config';
+import styles from '@/app/learning-path/learning-path.module.css';
 
 interface ChatMessage {
   id: string;
@@ -40,7 +41,10 @@ export function LearningCompanion({ path }: { path: FinalLearningPath }) {
 
   useEffect(() => {
     if (messages.length > 1) sessionStorage.setItem(storageKey, JSON.stringify(messages));
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });
+    scrollRef.current?.scrollTo({
+      top: scrollRef.current.scrollHeight,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
   }, [messages, storageKey]);
 
   useEffect(() => () => abortRef.current?.abort(), []);
@@ -119,83 +123,69 @@ export function LearningCompanion({ path }: { path: FinalLearningPath }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-5 z-50 flex items-center gap-3 rounded-full border border-teal-300/30 bg-teal-500 px-5 py-3 font-medium text-white shadow-2xl shadow-teal-500/30 transition hover:-translate-y-0.5 hover:bg-teal-400 sm:bottom-8 sm:right-8"
+        className={styles.companionTrigger}
+        aria-expanded="false"
+        aria-controls="learning-companion"
       >
-        <MessageCircle className="h-5 w-5" />
+        <MessageCircle size={18} />
         学习同伴
-        <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-[#050b1d] bg-emerald-300" />
       </button>
     );
   }
 
   return (
-    <aside className="fixed inset-x-3 bottom-3 z-50 flex h-[min(680px,calc(100vh-24px))] flex-col overflow-hidden rounded-3xl border border-teal-300/20 bg-slate-950/95 shadow-2xl shadow-black/50 backdrop-blur-xl sm:inset-x-auto sm:bottom-6 sm:right-6 sm:w-[390px]">
-      <header className="border-b border-white/10 bg-gradient-to-r from-teal-500/15 to-cyan-400/5 p-4">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex min-w-0 items-center gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-teal-400/15 text-teal-200">
-              <Bot className="h-6 w-6" />
-            </div>
-            <div className="min-w-0">
-              <h2 className="truncate font-semibold text-white">STEM 探索伙伴</h2>
-              <p className="flex items-center gap-1 text-xs text-emerald-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> 实时陪伴中
-              </p>
+    <aside id="learning-companion" className={styles.companion} aria-label="STEM 学习同伴">
+      <header className={styles.companionHeader}>
+        <div className={styles.companionTitleRow}>
+          <div className={styles.companionIdentity}>
+            <Bot size={22} aria-hidden="true" />
+            <div>
+              <h2>STEM 学习同伴</h2>
+              <p>围绕当前章节回答</p>
             </div>
           </div>
           <button
             type="button"
             aria-label="关闭学习同伴"
             onClick={() => setOpen(false)}
-            className="rounded-full p-2 text-slate-400 hover:bg-white/10 hover:text-white"
+            className={styles.closeButton}
           >
-            <X className="h-5 w-5" />
+            <X size={18} />
           </button>
         </div>
-        <label className="relative mt-3 block">
-          <span className="sr-only">当前学习节点</span>
+        <label>
+          <span className="sr-only">当前学习章节</span>
           <select
             value={stageId}
             onChange={(event) => setStageId(event.target.value)}
-            className="w-full appearance-none rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2 pr-9 text-sm text-slate-200 outline-none focus:border-teal-300/50"
+            className={styles.stageSelect}
           >
             {path.stages.map((stage, index) => (
-              <option key={stage.id} value={stage.id} className="bg-slate-900">
-                节点 {index + 1}：{stage.title}
+              <option key={stage.id} value={stage.id}>
+                第 {index + 1} 章 · {stage.title}
               </option>
             ))}
           </select>
-          <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
         </label>
       </header>
 
-      <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto p-4">
+      <div ref={scrollRef} className={styles.messages} aria-live="polite">
         {messages.map((message) => (
-          <div
-            key={message.id}
-            className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
-          >
-            <div
-              className={`max-w-[86%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-6 ${
-                message.role === 'user'
-                  ? 'rounded-br-md bg-violet-500 text-white'
-                  : 'rounded-bl-md border border-white/10 bg-white/[0.06] text-slate-200'
-              }`}
-            >
+          <div key={message.id} className={styles.messageRow} data-role={message.role}>
+            <div className={styles.message}>
               {message.content || (
-                <span className="flex items-center gap-2 text-teal-200">
-                  <Loader2 className="h-4 w-4 animate-spin" /> 正在思考…
+                <span>
+                  <Loader2 size={16} className="animate-spin" /> 正在整理回答…
                 </span>
               )}
             </div>
           </div>
         ))}
-        {error && <p className="rounded-xl bg-rose-400/10 p-3 text-xs text-rose-200">{error}</p>}
+        {error && <p className={styles.chatError}>{error}</p>}
       </div>
 
-      <form onSubmit={sendMessage} className="border-t border-white/10 p-3">
-        <div className="flex items-end gap-2 rounded-2xl border border-white/10 bg-white/[0.05] p-2 focus-within:border-teal-300/40">
-          <Sparkles className="mb-2 ml-1 h-4 w-4 shrink-0 text-teal-300" />
+      <form onSubmit={sendMessage} className={styles.chatForm}>
+        <div className={styles.composer}>
           <textarea
             value={input}
             onChange={(event) => setInput(event.target.value)}
@@ -206,16 +196,17 @@ export function LearningCompanion({ path }: { path: FinalLearningPath }) {
               }
             }}
             rows={1}
-            placeholder="问问当前节点，或请同伴出一道小练习…"
-            className="max-h-28 min-h-9 flex-1 resize-none bg-transparent px-1 py-2 text-sm text-white outline-none placeholder:text-slate-500"
+            aria-label="给学习同伴发送消息"
+            placeholder="询问当前章节，或请它出一道练习…"
           />
           <button
             type="submit"
             aria-label="发送消息"
             disabled={!input.trim() || loading}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-500 text-white hover:bg-teal-400 disabled:cursor-not-allowed disabled:bg-slate-700"
+            className={styles.sendButton}
+            data-state={loading ? 'loading' : 'default'}
           >
-            {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+            {loading ? <Loader2 size={17} className="animate-spin" /> : <Send size={17} />}
           </button>
         </div>
       </form>

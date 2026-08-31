@@ -1,0 +1,657 @@
+{
+  "schemaVersion": "1.0.0",
+  "runId": "case-c-baseline-demo",
+  "caseId": "case-c",
+  "condition": "baseline",
+  "theoryContext": {
+    "status": "none",
+    "formalExperiment": false,
+    "sourceFiles": []
+  },
+  "backend": "deterministic-stem-v1",
+  "seed": 42,
+  "startedAt": "2026-07-25T08:27:36.389Z",
+  "finishedAt": "2026-07-25T08:27:36.390Z",
+  "candidateResources": [
+    {
+      "resourceId": "xuhui-ecology-walk",
+      "title": "徐汇社区生态观察路线（模拟资源）",
+      "description": "在成人陪同下完成 60 分钟城市植物、昆虫与人类活动观察。",
+      "resourceType": "activity",
+      "deliveryMode": "offline",
+      "subjects": [
+        "环境科学",
+        "生态学"
+      ],
+      "ageRange": {
+        "min": 10,
+        "max": 16
+      },
+      "learningOutcomes": [
+        "使用观察表记录证据",
+        "区分观察与推断"
+      ],
+      "location": {
+        "name": "徐汇社区绿地（模拟）",
+        "district": "徐汇区"
+      },
+      "duration": "60 分钟",
+      "tags": [
+        "field-visit",
+        "hands-on",
+        "adult-supervision"
+      ]
+    },
+    {
+      "resourceId": "environment-observation-kit",
+      "title": "城市环境观察工具包（模拟资源）",
+      "description": "提供观察表、照片标注模板和无需化学试剂的安全测量活动。",
+      "resourceType": "activity",
+      "deliveryMode": "hybrid",
+      "subjects": [
+        "环境科学",
+        "生态学"
+      ],
+      "ageRange": {
+        "min": 10,
+        "max": 16
+      },
+      "learningOutcomes": [
+        "提出可观察问题",
+        "整理并比较观察记录"
+      ],
+      "duration": "每次 30–60 分钟",
+      "tags": [
+        "hands-on",
+        "reading"
+      ]
+    },
+    {
+      "resourceId": "environment-story-project",
+      "title": "社区环境数据故事项目（模拟资源）",
+      "description": "把观察记录转化为图表、结论与一页建议。",
+      "resourceType": "project",
+      "deliveryMode": "hybrid",
+      "subjects": [
+        "环境科学",
+        "数据素养"
+      ],
+      "ageRange": {
+        "min": 11,
+        "max": 18
+      },
+      "prerequisites": [
+        "至少一次结构化观察"
+      ],
+      "learningOutcomes": [
+        "用证据支持结论",
+        "向同伴说明限制"
+      ],
+      "duration": "3 小时",
+      "tags": [
+        "project-based",
+        "discussion",
+        "reflection"
+      ]
+    }
+  ],
+  "versions": [
+    {
+      "pathId": "case-c-baseline",
+      "learnerSummary": "12 岁；兴趣为环境科学、城市生态、水质观察；每周 1.5 小时；偏好hands-on、field-visit、discussion。",
+      "pathGoal": "学会提出可观察的环境问题；完成一次附近的实地观察记录",
+      "estimatedDurationWeeks": 5,
+      "stages": [
+        {
+          "stageId": "stage-1",
+          "title": "提出可观察问题",
+          "objective": "区分观察、问题与推断",
+          "resourceIds": [
+            "xuhui-ecology-walk"
+          ],
+          "activities": [
+            "阅读或观看候选资源，了解：区分观察、问题与推断",
+            "完成本阶段练习或制作"
+          ],
+          "expectedLearningOutcomes": [
+            "区分观察、问题与推断"
+          ],
+          "estimatedTimeHours": 2.5,
+          "prerequisites": [],
+          "completionEvidence": [
+            "完成活动记录"
+          ]
+        },
+        {
+          "stageId": "stage-2",
+          "title": "附近实地观察",
+          "objective": "在附近路线完成安全、结构化的观察记录",
+          "resourceIds": [
+            "environment-observation-kit"
+          ],
+          "activities": [
+            "阅读或观看候选资源，了解：在附近路线完成安全、结构化的观察记录",
+            "完成本阶段练习或制作"
+          ],
+          "expectedLearningOutcomes": [
+            "在附近路线完成安全、结构化的观察记录"
+          ],
+          "estimatedTimeHours": 2.5,
+          "prerequisites": [],
+          "completionEvidence": [
+            "完成活动记录"
+          ]
+        },
+        {
+          "stageId": "stage-3",
+          "title": "整理证据",
+          "objective": "比较记录并形成有证据的初步结论",
+          "resourceIds": [
+            "environment-story-project"
+          ],
+          "activities": [
+            "阅读或观看候选资源，了解：比较记录并形成有证据的初步结论",
+            "完成本阶段练习或制作"
+          ],
+          "expectedLearningOutcomes": [
+            "比较记录并形成有证据的初步结论"
+          ],
+          "estimatedTimeHours": 2.5,
+          "prerequisites": [],
+          "completionEvidence": [
+            "完成活动记录"
+          ]
+        }
+      ],
+      "rationale": {
+        "profileFactors": [
+          "年龄 12",
+          "每周时间 1.5 小时",
+          "hands-on",
+          "field-visit",
+          "discussion"
+        ],
+        "resourceSelectionReasons": [
+          "xuhui-ecology-walk 与目标、年龄或地点约束匹配",
+          "environment-observation-kit 与目标、年龄或地点约束匹配",
+          "environment-story-project 与目标、年龄或地点约束匹配"
+        ],
+        "sequencingReasons": [
+          "从了解概念到完成作品"
+        ]
+      },
+      "assumptions": [
+        "模拟资源在计划周期内可用，正式部署前需要运营人员复核"
+      ],
+      "warnings": [
+        "线下工具或实地活动需要成人陪同并遵守场地安全要求"
+      ],
+      "version": 1
+    },
+    {
+      "pathId": "case-c-baseline",
+      "learnerSummary": "12 岁；兴趣为环境科学、城市生态、水质观察；每周 1.5 小时；偏好hands-on、field-visit、discussion。",
+      "pathGoal": "学会提出可观察的环境问题；完成一次附近的实地观察记录",
+      "estimatedDurationWeeks": 5,
+      "stages": [
+        {
+          "stageId": "stage-1",
+          "title": "提出可观察问题",
+          "objective": "区分观察、问题与推断",
+          "resourceIds": [
+            "xuhui-ecology-walk"
+          ],
+          "activities": [
+            "阅读或观看候选资源，了解：区分观察、问题与推断",
+            "完成本阶段练习或制作",
+            "使用检查表或同伴意见获得一次具体反馈，并据此修正成果",
+            "用 3 分钟从记忆中回顾本阶段关键概念"
+          ],
+          "expectedLearningOutcomes": [
+            "区分观察、问题与推断"
+          ],
+          "estimatedTimeHours": 2.5,
+          "prerequisites": [],
+          "completionEvidence": [
+            "提出可观察问题的可检查作品、代码、图表或观察记录",
+            "反馈前后对照及一条基于证据的修改说明"
+          ]
+        },
+        {
+          "stageId": "stage-2",
+          "title": "附近实地观察",
+          "objective": "在附近路线完成安全、结构化的观察记录",
+          "resourceIds": [
+            "environment-observation-kit"
+          ],
+          "activities": [
+            "阅读或观看候选资源，了解：在附近路线完成安全、结构化的观察记录",
+            "完成本阶段练习或制作",
+            "使用检查表或同伴意见获得一次具体反馈，并据此修正成果",
+            "用 3 分钟从记忆中回顾本阶段关键概念"
+          ],
+          "expectedLearningOutcomes": [
+            "在附近路线完成安全、结构化的观察记录"
+          ],
+          "estimatedTimeHours": 2.5,
+          "prerequisites": [
+            "stage-1"
+          ],
+          "completionEvidence": [
+            "附近实地观察的可检查作品、代码、图表或观察记录",
+            "反馈前后对照及一条基于证据的修改说明"
+          ]
+        },
+        {
+          "stageId": "stage-3",
+          "title": "整理证据",
+          "objective": "比较记录并形成有证据的初步结论",
+          "resourceIds": [
+            "environment-story-project"
+          ],
+          "activities": [
+            "阅读或观看候选资源，了解：比较记录并形成有证据的初步结论",
+            "完成本阶段练习或制作",
+            "使用检查表或同伴意见获得一次具体反馈，并据此修正成果",
+            "写下关键修改、证据与一个可迁移的新情境"
+          ],
+          "expectedLearningOutcomes": [
+            "比较记录并形成有证据的初步结论"
+          ],
+          "estimatedTimeHours": 2.5,
+          "prerequisites": [
+            "stage-2"
+          ],
+          "completionEvidence": [
+            "整理证据的可检查作品、代码、图表或观察记录",
+            "反馈前后对照及一条基于证据的修改说明"
+          ]
+        }
+      ],
+      "rationale": {
+        "profileFactors": [
+          "年龄 12",
+          "每周时间 1.5 小时",
+          "hands-on",
+          "field-visit",
+          "discussion"
+        ],
+        "resourceSelectionReasons": [
+          "xuhui-ecology-walk 与目标、年龄或地点约束匹配",
+          "environment-observation-kit 与目标、年龄或地点约束匹配",
+          "environment-story-project 与目标、年龄或地点约束匹配"
+        ],
+        "sequencingReasons": [
+          "从了解概念到完成作品",
+          "根据并行评审加入显式先修关系、反馈检查点与末段迁移反思"
+        ]
+      },
+      "assumptions": [
+        "模拟资源在计划周期内可用，正式部署前需要运营人员复核"
+      ],
+      "warnings": [
+        "线下工具或实地活动需要成人陪同并遵守场地安全要求",
+        "按每周预算分次完成；任一单次活动不得超过 90 分钟"
+      ],
+      "version": 2,
+      "appliedIssueIds": [
+        "general-specific-evidence",
+        "science-feedback-loop",
+        "content-prerequisite-chain",
+        "science-reflection-transfer"
+      ]
+    }
+  ],
+  "reviewRounds": [
+    [
+      {
+        "reviewer": "general",
+        "overallScore": 82,
+        "dimensionScores": {
+          "personalization": 72,
+          "feasibility": 92
+        },
+        "strengths": [
+          "主题、年龄和周时间预算已写入路径"
+        ],
+        "issues": [
+          {
+            "issueId": "general-specific-evidence",
+            "severity": "major",
+            "stageIds": [
+              "stage-1",
+              "stage-2",
+              "stage-3"
+            ],
+            "description": "完成证据过于笼统，无法判断目标是否达成。",
+            "evidence": "阶段只要求“完成活动记录”，没有作品、数据或解释标准。",
+            "recommendation": "为每个阶段增加可检查成果和一条基于反馈的修改说明。"
+          }
+        ],
+        "mustFix": [
+          "general-specific-evidence"
+        ],
+        "optionalImprovements": []
+      },
+      {
+        "reviewer": "content-expert",
+        "overallScore": 75,
+        "dimensionScores": {
+          "contentAccuracy": 90,
+          "prerequisiteCorrectness": 60
+        },
+        "strengths": [
+          "目标从基础理解走向应用项目"
+        ],
+        "issues": [
+          {
+            "issueId": "content-prerequisite-chain",
+            "severity": "major",
+            "stageIds": [
+              "stage-2",
+              "stage-3"
+            ],
+            "description": "后续阶段没有显式依赖前一阶段的成果。",
+            "evidence": "prerequisites 为空，内容递进无法被机器检查。",
+            "recommendation": "把前一 stage id 写入 prerequisites，并在活动中安排先修回顾。"
+          }
+        ],
+        "mustFix": [
+          "content-prerequisite-chain"
+        ],
+        "optionalImprovements": []
+      },
+      {
+        "reviewer": "learning-scientist",
+        "overallScore": 73,
+        "dimensionScores": {
+          "activeLearning": 90,
+          "feedbackAndReflection": 55
+        },
+        "strengths": [
+          "使用了 3 个落库资源"
+        ],
+        "issues": [
+          {
+            "issueId": "science-feedback-loop",
+            "severity": "major",
+            "stageIds": [
+              "stage-1",
+              "stage-2",
+              "stage-3"
+            ],
+            "description": "部分阶段缺少反馈—修正闭环。",
+            "evidence": "活动和完成证据没有说明学习者如何获得反馈并修改成果。",
+            "recommendation": "每阶段加入具体反馈来源、修正动作和前后对照证据。"
+          },
+          {
+            "issueId": "science-reflection-transfer",
+            "severity": "major",
+            "stageIds": [
+              "stage-3"
+            ],
+            "description": "末阶段没有反思或迁移任务。",
+            "evidence": "完成后只提交成果，没有解释策略、局限或新情境应用。",
+            "recommendation": "要求记录关键修改及证据，并在新数据或新场景中复用方法。"
+          }
+        ],
+        "mustFix": [
+          "science-feedback-loop",
+          "science-reflection-transfer"
+        ],
+        "optionalImprovements": []
+      }
+    ]
+  ],
+  "revisionBriefs": [
+    {
+      "mustFix": [
+        {
+          "issueId": "general-specific-evidence",
+          "severity": "major",
+          "stageIds": [
+            "stage-1",
+            "stage-2",
+            "stage-3"
+          ],
+          "description": "完成证据过于笼统，无法判断目标是否达成。",
+          "evidence": "阶段只要求“完成活动记录”，没有作品、数据或解释标准。",
+          "recommendation": "为每个阶段增加可检查成果和一条基于反馈的修改说明。",
+          "raisedBy": [
+            "general"
+          ],
+          "conflict": false
+        },
+        {
+          "issueId": "science-feedback-loop",
+          "severity": "major",
+          "stageIds": [
+            "stage-1",
+            "stage-2",
+            "stage-3"
+          ],
+          "description": "部分阶段缺少反馈—修正闭环。",
+          "evidence": "活动和完成证据没有说明学习者如何获得反馈并修改成果。",
+          "recommendation": "每阶段加入具体反馈来源、修正动作和前后对照证据。",
+          "raisedBy": [
+            "learning-scientist"
+          ],
+          "conflict": false
+        },
+        {
+          "issueId": "content-prerequisite-chain",
+          "severity": "major",
+          "stageIds": [
+            "stage-2",
+            "stage-3"
+          ],
+          "description": "后续阶段没有显式依赖前一阶段的成果。",
+          "evidence": "prerequisites 为空，内容递进无法被机器检查。",
+          "recommendation": "把前一 stage id 写入 prerequisites，并在活动中安排先修回顾。",
+          "raisedBy": [
+            "content-expert"
+          ],
+          "conflict": false
+        },
+        {
+          "issueId": "science-reflection-transfer",
+          "severity": "major",
+          "stageIds": [
+            "stage-3"
+          ],
+          "description": "末阶段没有反思或迁移任务。",
+          "evidence": "完成后只提交成果，没有解释策略、局限或新情境应用。",
+          "recommendation": "要求记录关键修改及证据，并在新数据或新场景中复用方法。",
+          "raisedBy": [
+            "learning-scientist"
+          ],
+          "conflict": false
+        }
+      ],
+      "optionalImprovements": [],
+      "conflicts": [],
+      "summary": "共合并 4 个问题，其中 4 个必须修复。"
+    }
+  ],
+  "diffs": [
+    {
+      "fromVersion": 1,
+      "toVersion": 2,
+      "changedStages": [
+        {
+          "stageId": "stage-1",
+          "changedFields": [
+            "activities",
+            "completionEvidence"
+          ],
+          "summary": "修改 activities、completionEvidence"
+        },
+        {
+          "stageId": "stage-2",
+          "changedFields": [
+            "activities",
+            "prerequisites",
+            "completionEvidence"
+          ],
+          "summary": "修改 activities、prerequisites、completionEvidence"
+        },
+        {
+          "stageId": "stage-3",
+          "changedFields": [
+            "activities",
+            "prerequisites",
+            "completionEvidence"
+          ],
+          "summary": "修改 activities、prerequisites、completionEvidence"
+        }
+      ],
+      "appliedIssueIds": [
+        "general-specific-evidence",
+        "science-feedback-loop",
+        "content-prerequisite-chain",
+        "science-reflection-transfer"
+      ]
+    }
+  ],
+  "evaluations": [
+    {
+      "dimensions": {
+        "profileAlignment": 5,
+        "goalAlignment": 5,
+        "resourceRelevance": 5,
+        "sequenceCoherence": 2,
+        "prerequisiteCorrectness": 2,
+        "feasibility": 5,
+        "cognitiveLoadAppropriateness": 4,
+        "scaffoldingQuality": 1,
+        "activeLearningQuality": 5,
+        "feedbackAndReflection": 2,
+        "motivationSupport": 5,
+        "explanationFaithfulness": 5,
+        "diversityOfResources": 4
+      },
+      "totalScore": 77,
+      "hallucinationRate": 0,
+      "hardFailures": []
+    },
+    {
+      "dimensions": {
+        "profileAlignment": 5,
+        "goalAlignment": 5,
+        "resourceRelevance": 5,
+        "sequenceCoherence": 4,
+        "prerequisiteCorrectness": 4,
+        "feasibility": 5,
+        "cognitiveLoadAppropriateness": 4,
+        "scaffoldingQuality": 5,
+        "activeLearningQuality": 5,
+        "feedbackAndReflection": 5,
+        "motivationSupport": 5,
+        "explanationFaithfulness": 5,
+        "diversityOfResources": 4
+      },
+      "totalScore": 94,
+      "hallucinationRate": 0,
+      "hardFailures": []
+    }
+  ],
+  "calls": [
+    {
+      "agent": "path-generator",
+      "startedAt": "2026-07-25T08:27:36.390Z",
+      "latencyMs": 0.1,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "retries": 0
+    },
+    {
+      "agent": "general-critic",
+      "startedAt": "2026-07-25T08:27:36.390Z",
+      "latencyMs": 0.13,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "retries": 0
+    },
+    {
+      "agent": "content-expert",
+      "startedAt": "2026-07-25T08:27:36.390Z",
+      "latencyMs": 0.08,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "retries": 0
+    },
+    {
+      "agent": "learning-scientist",
+      "startedAt": "2026-07-25T08:27:36.390Z",
+      "latencyMs": 0.06,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "retries": 0
+    },
+    {
+      "agent": "path-reviser",
+      "startedAt": "2026-07-25T08:27:36.390Z",
+      "latencyMs": 0.04,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "retries": 0
+    }
+  ],
+  "revisionCount": 1,
+  "stopReason": "quality_threshold",
+  "explanation": {
+    "summary": "这条 5 周路径把“学会提出可观察的环境问题；完成一次附近的实地观察记录”拆成 3 个可检查阶段，并控制在每周 1.5 小时的预算内。",
+    "whyThisPathFitsYou": [
+      "围绕兴趣：环境科学、城市生态、水质观察",
+      "采用偏好方式：hands-on、field-visit、discussion",
+      "线下资源优先匹配 徐汇区"
+    ],
+    "whyTheseResourcesWereSelected": [
+      "徐汇社区生态观察路线（模拟资源）支持：使用观察表记录证据、区分观察与推断",
+      "城市环境观察工具包（模拟资源）支持：提出可观察问题、整理并比较观察记录",
+      "社区环境数据故事项目（模拟资源）支持：用证据支持结论、向同伴说明限制"
+    ],
+    "whyThisOrderWasChosen": [
+      "从了解概念到完成作品",
+      "根据并行评审加入显式先修关系、反馈检查点与末段迁移反思"
+    ],
+    "learningPrinciplesUsed": [],
+    "profileMatches": [
+      "围绕兴趣：环境科学、城市生态、水质观察",
+      "采用偏好方式：hands-on、field-visit、discussion",
+      "线下资源优先匹配 徐汇区"
+    ],
+    "stageRationales": [
+      {
+        "stageId": "stage-1",
+        "rationale": "提出可观察问题先完成“区分观察、问题与推断”，并以“提出可观察问题的可检查作品、代码、图表或观察记录”作为可检查证据。"
+      },
+      {
+        "stageId": "stage-2",
+        "rationale": "附近实地观察先完成“在附近路线完成安全、结构化的观察记录”，并以“附近实地观察的可检查作品、代码、图表或观察记录”作为可检查证据。"
+      },
+      {
+        "stageId": "stage-3",
+        "rationale": "整理证据先完成“比较记录并形成有证据的初步结论”，并以“整理证据的可检查作品、代码、图表或观察记录”作为可检查证据。"
+      }
+    ],
+    "principlesUsed": [],
+    "resourceRationales": [
+      {
+        "resourceId": "xuhui-ecology-walk",
+        "rationale": "徐汇社区生态观察路线（模拟资源）支持：使用观察表记录证据、区分观察与推断"
+      },
+      {
+        "resourceId": "environment-observation-kit",
+        "rationale": "城市环境观察工具包（模拟资源）支持：提出可观察问题、整理并比较观察记录"
+      },
+      {
+        "resourceId": "environment-story-project",
+        "rationale": "社区环境数据故事项目（模拟资源）支持：用证据支持结论、向同伴说明限制"
+      }
+    ],
+    "caveats": [
+      "资源目录为原型模拟数据，正式推荐前需核验开放时间、费用、名额与安全要求。"
+    ]
+  }
+}
