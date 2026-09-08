@@ -250,7 +250,7 @@ export default function HomePage() {
         preferredModes: [...styleMap[style as keyof typeof styleMap]],
         weeklyHours: ageProfile.weeklyHours,
       },
-      mode: 'baseline' as const,
+      mode: 'learning-science' as const,
     };
 
     sessionStorage.setItem('stemLearningPathRequest', JSON.stringify(request));

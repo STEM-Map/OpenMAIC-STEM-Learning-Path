@@ -1,0 +1,48 @@
+[
+  {
+    "principleId": "scaffolding",
+    "name": "渐进式脚手架",
+    "summary": "把复杂任务拆成可完成的阶段，并逐步撤除支持。",
+    "applicableConditions": ["学习者基础有限", "任务包含多个依赖步骤"],
+    "designImplications": ["先示范再独立完成", "给出检查表并逐步减少提示"],
+    "antiPatterns": ["一开始就要求完成完整项目", "提示与学习者已有知识无关"],
+    "example": "先修改示例，再独立设计一个变体。",
+    "source": "MOCK ONLY：人工编写的接口测试占位数据，不是研究来源，不得引用。"
+  },
+  {
+    "principleId": "retrieval-feedback",
+    "name": "检索与及时反馈",
+    "summary": "让学习者从记忆中提取关键概念，并用反馈修正错误。",
+    "applicableConditions": ["跨周学习", "技能需要反复调试"],
+    "designImplications": ["阶段开头安排短检索", "每次实践后设置具体反馈"],
+    "antiPatterns": ["只重复阅读", "项目结束后才给笼统评价"],
+    "source": "MOCK ONLY：人工编写的接口测试占位数据，不是研究来源，不得引用。"
+  },
+  {
+    "principleId": "active-learning",
+    "name": "主动学习",
+    "summary": "学习者通过制作、预测、实验和解释来处理知识。",
+    "applicableConditions": ["STEM 概念学习", "偏好动手或项目学习"],
+    "designImplications": ["先预测再测试", "保留可观察的作品或数据"],
+    "antiPatterns": ["整条路径只有观看和阅读"],
+    "source": "MOCK ONLY：人工编写的接口测试占位数据，不是研究来源，不得引用。"
+  },
+  {
+    "principleId": "reflection-transfer",
+    "name": "反思与迁移",
+    "summary": "要求学习者解释策略，并把所学用于新情境。",
+    "applicableConditions": ["项目结束", "需要形成可迁移理解"],
+    "designImplications": ["记录一次关键修改", "用新数据或新场景复用方法"],
+    "antiPatterns": ["只提交成品，不解释证据或局限"],
+    "source": "MOCK ONLY：人工编写的接口测试占位数据，不是研究来源，不得引用。"
+  },
+  {
+    "principleId": "cognitive-load",
+    "name": "认知负荷管理",
+    "summary": "控制每阶段的新元素数量，让时间预算与难度匹配。",
+    "applicableConditions": ["低龄学习者", "每周时间有限"],
+    "designImplications": ["每阶段聚焦一个核心变化", "使用短活动和清晰完成标准"],
+    "antiPatterns": ["同一阶段同时引入多个新工具和抽象概念"],
+    "source": "MOCK ONLY：人工编写的接口测试占位数据，不是研究来源，不得引用。"
+  }
+]

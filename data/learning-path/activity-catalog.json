@@ -3,8 +3,14 @@
     "id": "sjtu-activity-1",
     "title": "《数学的天空》通识科普课",
     "description": "面向全社会公众，免费，无需选课或学籍。",
-    "subjects": ["数学"],
-    "tags": ["sjtu", "数学科学学院", "online"],
+    "subjects": [
+      "数学"
+    ],
+    "tags": [
+      "数学",
+      "课程",
+      "前沿视野"
+    ],
     "deliveryMode": "online",
     "organizer": "数学科学学院",
     "schedule": "永久在线",
@@ -14,350 +20,1213 @@
       "https://higher.smartedu.cn/course/62354d289906eace048f2806"
     ],
     "availabilityStatus": "source-provided",
-    "sourceNote": "链接1 / 链接2"
+    "sourceNote": "链接1 / 链接2",
+    "majorTopics": [
+      "数学"
+    ],
+    "knowledgePoints": [
+      "数学"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线上",
+    "activityFormats": [
+      "课程"
+    ],
+    "coreLearningActions": [
+      "观看"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-2",
     "title": "小小数学博士研学活动",
     "description": "面向校外小升初学生（以四、五年级为主），公开报名；学院公众号通常于每年12月发布报名。",
-    "subjects": ["数学"],
-    "tags": ["sjtu", "数学科学学院", "offline"],
+    "subjects": [
+      "数学"
+    ],
+    "tags": [
+      "数学",
+      "营队",
+      "前沿视野"
+    ],
     "deliveryMode": "offline",
     "organizer": "数学科学学院",
     "schedule": "每年1—2月（寒假），每期3天；例：2025.1.17–1.19",
     "location": "闵行校区理科群楼6号楼（数学科学学院）",
     "sourceUrls": [],
     "availabilityStatus": "source-provided",
-    "sourceNote": "原文未提供额外备注。"
+    "sourceNote": "已纳入项目确认资源库。",
+    "majorTopics": [
+      "数学"
+    ],
+    "knowledgePoints": [
+      "数学"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "营队"
+    ],
+    "coreLearningActions": [
+      "观看"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-3",
     "title": "数海探趣数学夏令营",
     "description": "面向校外小学四升五学生，公开报名；学院公众号通常于6月发布报名。",
-    "subjects": ["数学"],
-    "tags": ["sjtu", "数学科学学院", "offline"],
+    "subjects": [
+      "数学"
+    ],
+    "tags": [
+      "数学",
+      "营队",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "数学科学学院",
     "schedule": "每年7月，为期3天；例：2025.7.3–7.5",
     "location": "闵行校区数学科学学院",
     "sourceUrls": [],
     "availabilityStatus": "source-provided",
-    "sourceNote": "原文未提供额外备注。"
+    "sourceNote": "已纳入项目确认资源库。",
+    "majorTopics": [
+      "数学"
+    ],
+    "knowledgePoints": [
+      "数学"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "营队"
+    ],
+    "coreLearningActions": [
+      "操作"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "sjtu-activity-4",
     "title": "《量子力学》通识核心课（国家级一流课）",
     "description": "面向全社会公众，可免费观看课件和录像。",
-    "subjects": ["物理与天文"],
-    "tags": ["sjtu", "物理与天文学院", "online"],
+    "subjects": [
+      "物理与天文"
+    ],
+    "tags": [
+      "物理与天文",
+      "量子力学",
+      "量子物理",
+      "课程",
+      "前沿视野"
+    ],
     "deliveryMode": "online",
     "organizer": "物理与天文学院",
     "schedule": "永久公开",
     "location": "上海交通大学在线课程平台",
-    "sourceUrls": ["https://oc.sjtu.edu.cn/courses/6888"],
+    "sourceUrls": [
+      "https://oc.sjtu.edu.cn/courses/6888"
+    ],
     "availabilityStatus": "source-provided",
-    "sourceNote": "链接"
+    "sourceNote": "链接",
+    "majorTopics": [
+      "物理与天文"
+    ],
+    "knowledgePoints": [
+      "量子力学",
+      "量子物理"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线上",
+    "activityFormats": [
+      "课程"
+    ],
+    "coreLearningActions": [
+      "观看"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-5",
     "title": "光启天文台天文科普观测",
     "description": "校外人员可预约参观或观测；学院公众号每月发布预约信息。",
-    "subjects": ["物理与天文"],
-    "tags": ["sjtu", "物理与天文学院", "offline"],
+    "subjects": [
+      "物理与天文"
+    ],
+    "tags": [
+      "物理与天文",
+      "天文学",
+      "参访",
+      "观测",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "物理与天文学院",
     "schedule": "每周六晚19:00–21:00（晴夜）",
     "location": "闵行校区物理与天文学院楼顶（天文台）",
     "sourceUrls": [],
     "availabilityStatus": "source-provided",
-    "sourceNote": "原文未提供额外备注。"
+    "sourceNote": "已纳入项目确认资源库。",
+    "majorTopics": [
+      "物理与天文"
+    ],
+    "knowledgePoints": [
+      "天文学"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访",
+      "观测"
+    ],
+    "coreLearningActions": [
+      "观察"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "sjtu-activity-6",
     "title": "《有机化学》（国家级一流金课）",
     "description": "面向全社会公众，免费。",
-    "subjects": ["化学"],
-    "tags": ["sjtu", "化学化工学院", "online"],
+    "subjects": [
+      "化学"
+    ],
+    "tags": [
+      "化学",
+      "有机化学",
+      "课程",
+      "前沿视野"
+    ],
     "deliveryMode": "online",
     "organizer": "化学化工学院",
     "schedule": "永久在线，可随时学习",
     "location": "国家高等教育智慧教育平台、中国大学MOOC",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "原文未提供课程直达网址。"
+    "sourceNote": "原文未提供课程直达网址。",
+    "majorTopics": [
+      "化学"
+    ],
+    "knowledgePoints": [
+      "有机化学"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线上",
+    "activityFormats": [
+      "课程"
+    ],
+    "coreLearningActions": [
+      "观看"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-7",
     "title": "微观世界体验科普基地（上海市科普基地）",
     "description": "常设科普基地。",
-    "subjects": ["化学"],
-    "tags": ["sjtu", "化学化工学院", "offline"],
+    "subjects": [
+      "综合科普"
+    ],
+    "tags": [
+      "综合科普",
+      "参访",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "化学化工学院",
     "schedule": "周二至周日9:00–16:30；节假日另行通知",
     "location": "闵行校区唐仲英楼一楼东区（分析测试中心电镜—影像中心）",
     "sourceUrls": [],
     "availabilityStatus": "source-provided",
-    "sourceNote": "原文未提供额外备注。"
+    "sourceNote": "已纳入项目确认资源库。",
+    "majorTopics": [
+      "综合科普"
+    ],
+    "knowledgePoints": [
+      "综合科普"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访"
+    ],
+    "coreLearningActions": [
+      "操作"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "mooc-8",
     "title": "《振动力学》（国家级一流MOOC）",
     "description": "面向全社会公众，免费。",
-    "subjects": ["工程"],
-    "tags": ["sjtu", "机械与动力工程学院", "online"],
+    "subjects": [
+      "工程"
+    ],
+    "tags": [
+      "工程",
+      "振动力学",
+      "课程",
+      "前沿视野"
+    ],
     "deliveryMode": "online",
     "organizer": "机械与动力工程学院",
     "schedule": "永久在线，可随时学习",
     "location": "国家高等教育智慧教育平台",
-    "sourceUrls": ["https://higher.smartedu.cn/course/66ce59f9711dc30c3476e87f"],
+    "sourceUrls": [
+      "https://higher.smartedu.cn/course/66ce59f9711dc30c3476e87f"
+    ],
     "availabilityStatus": "source-provided",
-    "sourceNote": "链接"
+    "sourceNote": "链接",
+    "majorTopics": [
+      "工程"
+    ],
+    "knowledgePoints": [
+      "振动力学"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线上",
+    "activityFormats": [
+      "课程"
+    ],
+    "coreLearningActions": [
+      "观看"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-9",
     "title": "工业大数据与机器人科普基地（上海市科普基地）",
     "description": "校外人员可预约参观，含机器人互动、3D打印体验。",
-    "subjects": ["工程"],
-    "tags": ["sjtu", "机械与动力工程学院", "offline"],
+    "subjects": [
+      "工程"
+    ],
+    "tags": [
+      "工程",
+      "机器人",
+      "工业大数据",
+      "参访",
+      "科学探究",
+      "数据分析"
+    ],
     "deliveryMode": "offline",
     "organizer": "机械与动力工程学院",
     "schedule": "每周三、周五14:00–17:00",
     "location": "闵行校区机械与动力工程学院A楼（科创中心1—2层）",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "原文称可通过学院官网预约，但未提供入口。"
+    "sourceNote": "原文称可通过学院官网预约，但未提供入口。",
+    "majorTopics": [
+      "工程"
+    ],
+    "knowledgePoints": [
+      "机器人",
+      "工业大数据"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访"
+    ],
+    "coreLearningActions": [
+      "观察",
+      "操作",
+      "分析"
+    ],
+    "supportedLearningGoals": [
+      "科学探究",
+      "数据分析"
+    ]
   },
   {
     "id": "mooc-10",
     "title": "国家级/市级生命科学MOOC课程",
     "description": "课程示例：《生命科学导论》《生物技术概论》等；面向全社会公众及中学生，免费观看、无需学籍。",
-    "subjects": ["生命科学"],
-    "tags": ["sjtu", "生命科学技术学院", "online"],
+    "subjects": [
+      "生命科学"
+    ],
+    "tags": [
+      "生命科学",
+      "课程",
+      "前沿视野"
+    ],
     "deliveryMode": "online",
     "organizer": "生命科学技术学院",
     "schedule": "永久在线",
     "location": "国家高等教育智慧教育平台、中国大学MOOC",
-    "sourceUrls": ["https://higher.smartedu.cn/"],
+    "sourceUrls": [
+      "https://higher.smartedu.cn/"
+    ],
     "availabilityStatus": "source-provided",
-    "sourceNote": "链接 / 可在平台搜索课程名称。"
+    "sourceNote": "链接 / 可在平台搜索课程名称。",
+    "majorTopics": [
+      "生命科学"
+    ],
+    "knowledgePoints": [
+      "生命科学"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线上",
+    "activityFormats": [
+      "课程"
+    ],
+    "coreLearningActions": [
+      "观看"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-11",
     "title": "校园开放日",
     "description": "春季含科普展厅、实验室参观和咨询台；夏季含DNA提取、显微镜观察、科普讲座、科研成果展示。",
-    "subjects": ["生命科学"],
-    "tags": ["sjtu", "生命科学技术学院", "offline"],
+    "subjects": [
+      "生命科学"
+    ],
+    "tags": [
+      "生命科学",
+      "DNA",
+      "显微观察",
+      "参访",
+      "讲座",
+      "实验",
+      "科学探究",
+      "前沿视野"
+    ],
     "deliveryMode": "offline",
     "organizer": "生命科学技术学院",
     "schedule": "每年2次：春季4月初（校友返校日）；夏季6月中旬（本科招生开放日）。例：2025.4.6；2025.6.15 9:00–16:30",
     "location": "春季：闵行校区生物药学楼；夏季：生物药学楼、树华多功能厅",
-    "sourceUrls": ["https://life.sjtu.edu.cn/Data/View/8469"],
+    "sourceUrls": [
+      "https://life.sjtu.edu.cn/Data/View/8469"
+    ],
     "availabilityStatus": "source-provided",
-    "sourceNote": "链接 / 链接为2025-06-08开放日活动证明。"
+    "sourceNote": "链接 / 链接为2025-06-08开放日活动证明。",
+    "majorTopics": [
+      "生命科学"
+    ],
+    "knowledgePoints": [
+      "DNA",
+      "显微观察"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访",
+      "讲座",
+      "实验"
+    ],
+    "coreLearningActions": [
+      "观看",
+      "观察",
+      "提问"
+    ],
+    "supportedLearningGoals": [
+      "科学探究",
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-12",
     "title": "转基因科普教育基地",
     "description": "上海市科普基地；散客现场登记、团队预约。定期活动包括5月“基因密码，科创未来”探秘之旅、寒暑假DNA实验营、6月生命演化科普讲座。",
-    "subjects": ["生命科学"],
-    "tags": ["sjtu", "生命科学技术学院", "offline"],
+    "subjects": [
+      "生命科学"
+    ],
+    "tags": [
+      "生命科学",
+      "基因",
+      "DNA",
+      "参访",
+      "讲座",
+      "实验",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "生命科学技术学院",
     "schedule": "常设：工作日9:00–16:00；另有每年3—5场定期活动",
     "location": "闵行校区生物药学楼一楼科普长廊及实验中心",
     "sourceUrls": [],
     "availabilityStatus": "source-provided",
-    "sourceNote": "原文未提供额外备注。"
+    "sourceNote": "已纳入项目确认资源库。",
+    "majorTopics": [
+      "生命科学"
+    ],
+    "knowledgePoints": [
+      "基因",
+      "DNA"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访",
+      "讲座",
+      "实验"
+    ],
+    "coreLearningActions": [
+      "观看"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "sjtu-activity-13",
     "title": "学森挑战营·生物科学挑战营",
     "description": "面向全国高中生，公开报名；包含转基因实验、植物组织培养和科研实验室参观。",
-    "subjects": ["生命科学"],
-    "tags": ["sjtu", "生命科学技术学院", "offline"],
+    "subjects": [
+      "生命科学"
+    ],
+    "tags": [
+      "生命科学",
+      "基因",
+      "植物组织培养",
+      "参访",
+      "实验",
+      "营队",
+      "科学探究",
+      "前沿视野"
+    ],
     "deliveryMode": "offline",
     "organizer": "生命科学技术学院",
     "schedule": "每年暑期，固定3—5天；例：2025.7.14–18（5天）",
     "location": "闵行校区生物药学楼、东中院、实验室",
-    "sourceUrls": ["https://life.sjtu.edu.cn/Data/View/8589"],
+    "sourceUrls": [
+      "https://life.sjtu.edu.cn/Data/View/8589"
+    ],
     "availabilityStatus": "source-provided",
-    "sourceNote": "链接 / 链接为2025挑战营总结。"
+    "sourceNote": "链接 / 链接为2025挑战营总结。",
+    "majorTopics": [
+      "生命科学"
+    ],
+    "knowledgePoints": [
+      "基因",
+      "植物组织培养"
+    ],
+    "difficulty": "intermediate",
+    "difficultyLabel": "进阶",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访",
+      "实验",
+      "营队"
+    ],
+    "coreLearningActions": [
+      "观察",
+      "操作"
+    ],
+    "supportedLearningGoals": [
+      "科学探究",
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-14",
     "title": "生命科学与技术国家级实验教学示范中心研学/开放日",
     "description": "体验项目包括香蕉DNA提取、荧光细菌观察、显微镜实操。",
-    "subjects": ["生命科学"],
-    "tags": ["sjtu", "生命科学技术学院", "offline"],
+    "subjects": [
+      "生命科学"
+    ],
+    "tags": [
+      "生命科学",
+      "DNA",
+      "显微观察",
+      "参访",
+      "实验",
+      "营队",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "生命科学技术学院",
     "schedule": "每年开放日、科普活动、研学团开放",
     "location": "闵行校区生物药学楼2—3楼",
     "sourceUrls": [],
     "availabilityStatus": "source-provided",
-    "sourceNote": "原文未提供额外备注。"
+    "sourceNote": "已纳入项目确认资源库。",
+    "majorTopics": [
+      "生命科学"
+    ],
+    "knowledgePoints": [
+      "DNA",
+      "显微观察"
+    ],
+    "difficulty": "intermediate",
+    "difficultyLabel": "进阶",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访",
+      "实验",
+      "营队"
+    ],
+    "coreLearningActions": [
+      "观察",
+      "操作"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "mooc-15",
     "title": "MOOC课程",
     "description": "课程包括《现代农业生物技术》《食品营养与安全》《智慧农业导论》等；免费观看、无需学籍。",
-    "subjects": ["生命科学", "农业科学"],
-    "tags": ["sjtu", "农业与生物学院", "online"],
+    "subjects": [
+      "生命科学",
+      "农业科学"
+    ],
+    "tags": [
+      "生命科学",
+      "农业科学",
+      "智慧农业",
+      "课程",
+      "前沿视野"
+    ],
     "deliveryMode": "online",
     "organizer": "农业与生物学院",
     "schedule": "永久在线",
     "location": "国家高等教育智慧教育平台、中国大学MOOC",
-    "sourceUrls": ["https://higher.smartedu.cn/"],
+    "sourceUrls": [
+      "https://higher.smartedu.cn/"
+    ],
     "availabilityStatus": "source-provided",
-    "sourceNote": "链接 / 可在平台搜索课程名称。"
+    "sourceNote": "链接 / 可在平台搜索课程名称。",
+    "majorTopics": [
+      "生命科学",
+      "农业科学"
+    ],
+    "knowledgePoints": [
+      "智慧农业"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线上",
+    "activityFormats": [
+      "课程"
+    ],
+    "coreLearningActions": [
+      "观看"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-16",
     "title": "线上开放日直播",
     "description": "学院专业介绍、实验室云参观、科研成果讲解。",
-    "subjects": ["综合科普"],
-    "tags": ["sjtu", "农业与生物学院", "online"],
+    "subjects": [
+      "综合科普"
+    ],
+    "tags": [
+      "综合科普",
+      "参访",
+      "讲座",
+      "实验",
+      "科学探究",
+      "前沿视野"
+    ],
     "deliveryMode": "online",
     "organizer": "农业与生物学院",
     "schedule": "每年2次：4月春季开放日、6月夏季开放日当天",
     "location": "学院官网首页、交大官微同步直播",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "原文未提供直播链接。"
+    "sourceNote": "原文未提供直播链接。",
+    "majorTopics": [
+      "综合科普"
+    ],
+    "knowledgePoints": [
+      "综合科普"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线上",
+    "activityFormats": [
+      "参访",
+      "讲座",
+      "实验"
+    ],
+    "coreLearningActions": [
+      "观看",
+      "观察"
+    ],
+    "supportedLearningGoals": [
+      "科学探究",
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-17",
     "title": "校园开放日",
     "description": "春季含展厅开放、实验室参观、校友交流；夏季含专业咨询、植物组织培养/食品检测实验室开放及科普讲座。",
-    "subjects": ["农业科学"],
-    "tags": ["sjtu", "农业与生物学院", "offline"],
+    "subjects": [
+      "农业科学"
+    ],
+    "tags": [
+      "农业科学",
+      "植物组织培养",
+      "食品检测",
+      "参访",
+      "讲座",
+      "实验",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "农业与生物学院",
     "schedule": "每年2次。春季：4月初（例：2026.4.6）；夏季：6月中旬（例：2025.6.15 9:00–16:30）",
     "location": "春季：闵行校区农生学院A楼、都市农庄；夏季：农生学院展区、胡法光体育场",
     "sourceUrls": [],
     "availabilityStatus": "source-provided",
-    "sourceNote": "原文未提供额外备注。"
+    "sourceNote": "已纳入项目确认资源库。",
+    "majorTopics": [
+      "农业科学"
+    ],
+    "knowledgePoints": [
+      "植物组织培养",
+      "食品检测"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访",
+      "讲座",
+      "实验"
+    ],
+    "coreLearningActions": [
+      "观看",
+      "观察",
+      "提问"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "sjtu-activity-18",
     "title": "都市农庄（上海市科普教育基地）",
     "description": "散客登记、团队预约；定期活动包括10月“丰收展”农产品交流会、12月氢农学科普探秘、寒暑假青少年农业科创营。",
-    "subjects": ["农业科学"],
-    "tags": ["sjtu", "农业与生物学院", "offline"],
+    "subjects": [
+      "农业科学"
+    ],
+    "tags": [
+      "农业科学",
+      "参访",
+      "前沿视野"
+    ],
     "deliveryMode": "offline",
     "organizer": "农业与生物学院",
     "schedule": "常设：工作日9:00–16:00；另有每年3—5场、1—3天活动",
     "location": "闵行校区农生学院南侧（都市农庄）",
     "sourceUrls": [],
     "availabilityStatus": "source-provided",
-    "sourceNote": "原文未提供额外备注。"
+    "sourceNote": "已纳入项目确认资源库。",
+    "majorTopics": [
+      "农业科学"
+    ],
+    "knowledgePoints": [
+      "农业科学"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访"
+    ],
+    "coreLearningActions": [
+      "提问"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-19",
     "title": "农业农村部都市农业重点实验室研学/开放日",
     "description": "体验项目包括蔬菜无土栽培、果蔬农药残留检测、种子萌发观察。",
-    "subjects": ["农业科学"],
-    "tags": ["sjtu", "农业与生物学院", "offline"],
+    "subjects": [
+      "农业科学"
+    ],
+    "tags": [
+      "农业科学",
+      "参访",
+      "实验",
+      "营队",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "农业与生物学院",
     "schedule": "每年开放日、科普活动、研学团开放",
     "location": "闵行校区农生学院B楼",
     "sourceUrls": [],
     "availabilityStatus": "source-provided",
-    "sourceNote": "原文未提供额外备注。"
+    "sourceNote": "已纳入项目确认资源库。",
+    "majorTopics": [
+      "农业科学"
+    ],
+    "knowledgePoints": [
+      "农业科学"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访",
+      "实验",
+      "营队"
+    ],
+    "coreLearningActions": [
+      "观察",
+      "操作"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "sjtu-activity-20",
     "title": "学森挑战营·农业科学挑战营",
     "description": "面向全国高中生，公开报名；包含现代农业技术实操、农场实践、科研导师面对面。",
-    "subjects": ["农业科学"],
-    "tags": ["sjtu", "农业与生物学院", "offline"],
+    "subjects": [
+      "农业科学"
+    ],
+    "tags": [
+      "农业科学",
+      "营队",
+      "前沿视野"
+    ],
     "deliveryMode": "offline",
     "organizer": "农业与生物学院",
     "schedule": "每年7月下旬，固定3天",
     "location": "闵行校区农生学院A楼、都市农庄、实验室",
     "sourceUrls": [],
     "availabilityStatus": "source-provided",
-    "sourceNote": "原文未提供额外备注。"
+    "sourceNote": "已纳入项目确认资源库。",
+    "majorTopics": [
+      "农业科学"
+    ],
+    "knowledgePoints": [
+      "农业科学"
+    ],
+    "difficulty": "intermediate",
+    "difficultyLabel": "进阶",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "营队"
+    ],
+    "coreLearningActions": [
+      "操作"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   },
   {
     "id": "roblox-21",
     "title": "科创青禾 × 上海元宇宙腾讯 Roblox 教育基地：元宇宙建造师线上课程",
     "description": "面向小学四年级以上学生（20人）；学习元宇宙引擎工具，建造理想中的交大校园，培养数字化设计和创造能力。",
-    "subjects": ["人工智能与计算"],
-    "tags": ["sjtu", "学生创新中心", "online"],
+    "subjects": [
+      "人工智能与计算"
+    ],
+    "tags": [
+      "人工智能与计算",
+      "元宇宙",
+      "参访",
+      "课程",
+      "项目",
+      "工程设计"
+    ],
     "deliveryMode": "online",
     "organizer": "学生创新中心",
     "schedule": "2022.8.24–8.28",
     "location": "线上",
-    "sourceUrls": ["https://mp.weixin.qq.com/s/24jJUsNBaHZ7AZlUm1eaig"],
+    "sourceUrls": [
+      "https://mp.weixin.qq.com/s/24jJUsNBaHZ7AZlUm1eaig"
+    ],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "链接 / 历史活动记录。"
+    "sourceNote": "链接 / 历史活动记录。",
+    "majorTopics": [
+      "人工智能与计算"
+    ],
+    "knowledgePoints": [
+      "元宇宙"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线上",
+    "activityFormats": [
+      "参访",
+      "课程",
+      "项目"
+    ],
+    "coreLearningActions": [
+      "观看",
+      "操作",
+      "搭建"
+    ],
+    "supportedLearningGoals": [
+      "工程设计"
+    ]
   },
   {
     "id": "sjtu-activity-22",
     "title": "“逐梦空天”系列青少年实践活动（无人机实验室航模队）",
     "description": "通过飞行表演、研学体验、竞赛培训等形式开展航空航天科普，年均覆盖超2000人次。",
-    "subjects": ["工程"],
-    "tags": ["sjtu", "学生创新中心", "offline"],
+    "subjects": [
+      "工程"
+    ],
+    "tags": [
+      "工程",
+      "无人机",
+      "航空航天",
+      "实验",
+      "营队",
+      "竞赛",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "学生创新中心",
     "schedule": "常年开展",
     "location": "原文未注明固定地点",
-    "sourceUrls": ["https://mp.weixin.qq.com/s/INDWpFTP0rT2UMLaaxbYRA"],
+    "sourceUrls": [
+      "https://mp.weixin.qq.com/s/INDWpFTP0rT2UMLaaxbYRA"
+    ],
     "availabilityStatus": "source-provided",
-    "sourceNote": "链接 / 时间、地点等信息不全。"
+    "sourceNote": "链接 / 时间、地点等信息不全。",
+    "majorTopics": [
+      "工程"
+    ],
+    "knowledgePoints": [
+      "无人机",
+      "航空航天"
+    ],
+    "difficulty": "intermediate",
+    "difficultyLabel": "进阶",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "实验",
+      "营队",
+      "竞赛"
+    ],
+    "coreLearningActions": [
+      "观看",
+      "操作"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "sjtu-activity-23",
     "title": "科创青禾科普活动",
     "description": "面向上海市小学三年级及以上青少年；含航空航天讲座、无人机制作及试飞、格斗机器人对战体验。",
-    "subjects": ["工程"],
-    "tags": ["sjtu", "学生创新中心", "offline"],
+    "subjects": [
+      "工程"
+    ],
+    "tags": [
+      "工程",
+      "机器人",
+      "无人机",
+      "航空航天",
+      "讲座",
+      "项目",
+      "竞赛",
+      "工程设计"
+    ],
     "deliveryMode": "offline",
     "organizer": "学生创新中心",
     "schedule": "2026.5.24",
     "location": "闵行校区学生创新中心C楼大厅",
-    "sourceUrls": ["https://mp.weixin.qq.com/s/Kn1zBBYmEOHL6_LPQIAzKg"],
+    "sourceUrls": [
+      "https://mp.weixin.qq.com/s/Kn1zBBYmEOHL6_LPQIAzKg"
+    ],
     "availabilityStatus": "source-provided",
-    "sourceNote": "链接"
+    "sourceNote": "链接",
+    "majorTopics": [
+      "工程"
+    ],
+    "knowledgePoints": [
+      "机器人",
+      "无人机",
+      "航空航天"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "讲座",
+      "项目",
+      "竞赛"
+    ],
+    "coreLearningActions": [
+      "观看",
+      "操作",
+      "搭建"
+    ],
+    "supportedLearningGoals": [
+      "工程设计"
+    ]
   },
   {
     "id": "ai-for-social-innovation-camp-24",
     "title": "科创青禾 × 戴尔：AI for Social Innovation Camp 青少年人工智能创新训练营",
     "description": "面向对人工智能感兴趣、具Python/C语言基础的上海市高中生；通过启发、学习、体验、能力培养四阶段，训练用AI解决社会问题的能力。",
-    "subjects": ["人工智能与计算"],
-    "tags": ["sjtu", "学生创新中心", "offline"],
+    "subjects": [
+      "人工智能与计算"
+    ],
+    "tags": [
+      "人工智能与计算",
+      "人工智能",
+      "编程",
+      "营队",
+      "前沿视野"
+    ],
     "deliveryMode": "offline",
     "organizer": "学生创新中心",
     "schedule": "2023.1.31–2.5",
     "location": "上海交通大学科技园（上海市闵行区剑川路600号）",
-    "sourceUrls": ["https://mp.weixin.qq.com/s/StTfN-JnJn0ikQ6aL1Acxw"],
+    "sourceUrls": [
+      "https://mp.weixin.qq.com/s/StTfN-JnJn0ikQ6aL1Acxw"
+    ],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "链接 / 历史活动记录。"
+    "sourceNote": "链接 / 历史活动记录。",
+    "majorTopics": [
+      "人工智能与计算"
+    ],
+    "knowledgePoints": [
+      "人工智能",
+      "编程"
+    ],
+    "difficulty": "intermediate",
+    "difficultyLabel": "进阶",
+    "prerequisiteRequirement": "required",
+    "prerequisiteRequirementLabel": "必须具备",
+    "prerequisiteKnowledge": [
+      "Python基础语法",
+      "C语言基础语法",
+      "高中阶段相关学科基础"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "营队"
+    ],
+    "coreLearningActions": [
+      "操作",
+      "编程"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-25",
     "title": "科创青禾数字山海科普活动（数字山海社）",
     "description": "面向闵行区各中学初中生；主题为“人工智能大模型&机器人”及“人工智能生成式&数字人”。",
-    "subjects": ["工程", "人工智能与计算"],
-    "tags": ["sjtu", "学生创新中心", "offline"],
+    "subjects": [
+      "工程",
+      "人工智能与计算"
+    ],
+    "tags": [
+      "工程",
+      "人工智能与计算",
+      "机器人",
+      "人工智能",
+      "数字人",
+      "课程",
+      "前沿视野"
+    ],
     "deliveryMode": "offline",
     "organizer": "学生创新中心",
     "schedule": "2024.7.20–21",
     "location": "闵行校区学生创新中心",
-    "sourceUrls": ["https://mp.weixin.qq.com/s/puxl58qZcMhSRTZ1qZ_06w"],
+    "sourceUrls": [
+      "https://mp.weixin.qq.com/s/puxl58qZcMhSRTZ1qZ_06w"
+    ],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "链接 / 历史活动记录。"
+    "sourceNote": "链接 / 历史活动记录。",
+    "majorTopics": [
+      "工程",
+      "人工智能与计算"
+    ],
+    "knowledgePoints": [
+      "机器人",
+      "人工智能",
+      "数字人"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "课程"
+    ],
+    "coreLearningActions": [
+      "观看"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-26",
     "title": "“育苗有道”专题讲座",
     "description": "面向小初学生及家长；由交大附属中小学在职教师及校内外专家开展学科专题讲座，如英语学习、期末复习、小学文言文学习等。",
-    "subjects": ["综合科普"],
-    "tags": ["sjtu", "基础教育办公室", "online"],
+    "subjects": [
+      "综合科普"
+    ],
+    "tags": [
+      "综合科普",
+      "讲座",
+      "前沿视野"
+    ],
     "deliveryMode": "online",
     "organizer": "基础教育办公室",
     "schedule": "原文未注明固定时间",
@@ -367,244 +1236,851 @@
       "https://mp.weixin.qq.com/s/EBz35cKIkiYrIuXQT_bjbA"
     ],
     "availabilityStatus": "source-provided",
-    "sourceNote": "链接1 / 链接2"
+    "sourceNote": "链接1 / 链接2",
+    "majorTopics": [
+      "综合科普"
+    ],
+    "knowledgePoints": [
+      "综合科普"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线上",
+    "activityFormats": [
+      "讲座"
+    ],
+    "coreLearningActions": [
+      "观看"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-27",
     "title": "“交小苗”创新挑战计划",
     "description": "面向高中生，需选拔；由学科导论课、暑期实践营和冬季学科营组成。",
-    "subjects": ["综合科普"],
-    "tags": ["sjtu", "基础教育办公室", "offline"],
+    "subjects": [
+      "综合科普"
+    ],
+    "tags": [
+      "综合科普",
+      "课程",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "基础教育办公室",
     "schedule": "寒假、暑假、学期中",
     "location": "上海交通大学校园内；部分活动可线上",
-    "sourceUrls": ["https://mp.weixin.qq.com/s/UvBA97A-971_GRnM4J6m-w?scene=1&click_id=6"],
+    "sourceUrls": [
+      "https://mp.weixin.qq.com/s/UvBA97A-971_GRnM4J6m-w?scene=1&click_id=6"
+    ],
     "availabilityStatus": "source-provided",
-    "sourceNote": "链接 / 混合开展，按主要线下形式归类。"
+    "sourceNote": "链接 / 混合开展，按主要线下形式归类。",
+    "majorTopics": [
+      "综合科普"
+    ],
+    "knowledgePoints": [
+      "综合科普"
+    ],
+    "difficulty": "intermediate",
+    "difficultyLabel": "进阶",
+    "prerequisiteRequirement": "required",
+    "prerequisiteRequirementLabel": "必须具备",
+    "prerequisiteKnowledge": [
+      "高中阶段相关学科基础",
+      "经选拔录取"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "课程"
+    ],
+    "coreLearningActions": [
+      "操作"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "sjtu-activity-28",
     "title": "“交小苗”暑期成长营",
     "description": "面向学校在编在岗教职工子女（一至五年级）；包含课程学习、主题活动、参观研学。",
-    "subjects": ["综合科普"],
-    "tags": ["sjtu", "基础教育办公室", "offline"],
+    "subjects": [
+      "综合科普"
+    ],
+    "tags": [
+      "综合科普",
+      "参访",
+      "课程",
+      "营队",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "基础教育办公室",
     "schedule": "暑假内四周；例：2026.7.6–7.31（不含周末）",
     "location": "上海交通大学校区内",
-    "sourceUrls": ["https://mp.weixin.qq.com/s/SEpKjk3-B4kImRNlxOUMoQ"],
+    "sourceUrls": [
+      "https://mp.weixin.qq.com/s/SEpKjk3-B4kImRNlxOUMoQ"
+    ],
     "availabilityStatus": "source-provided",
-    "sourceNote": "链接"
+    "sourceNote": "链接",
+    "majorTopics": [
+      "综合科普"
+    ],
+    "knowledgePoints": [
+      "综合科普"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访",
+      "课程",
+      "营队"
+    ],
+    "coreLearningActions": [
+      "观看",
+      "观察"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "ai-29",
     "title": "“交小苗”AI公益体验营",
     "description": "面向学校在编在岗教职工子女、初中阶段学生；结合体感硬件和编程，一天内完成一款“促进运动”的趣味小游戏。",
-    "subjects": ["人工智能与计算"],
-    "tags": ["sjtu", "上海交通大学工会", "offline"],
+    "subjects": [
+      "人工智能与计算"
+    ],
+    "tags": [
+      "人工智能与计算",
+      "人工智能",
+      "编程",
+      "课程",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "上海交通大学工会",
     "schedule": "2026.7.4",
     "location": "上海交通大学徐汇校区人工智能学院（华山路1954号人工智能学院大楼）",
-    "sourceUrls": ["https://mp.weixin.qq.com/s/LkhdWfjzsK60rcU0ALDZrQ"],
+    "sourceUrls": [
+      "https://mp.weixin.qq.com/s/LkhdWfjzsK60rcU0ALDZrQ"
+    ],
     "availabilityStatus": "source-provided",
-    "sourceNote": "链接"
+    "sourceNote": "链接",
+    "majorTopics": [
+      "人工智能与计算"
+    ],
+    "knowledgePoints": [
+      "人工智能",
+      "编程"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "课程"
+    ],
+    "coreLearningActions": [
+      "操作",
+      "编程"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "sjtu-activity-30",
     "title": "上海交通大学能源互联网科普教育基地",
     "description": "面向全国青少年为主的社会大众；主题“绿色电力，低碳未来”，包括电气科普展、科学家精神进校园、系列课程、科学实验、知识绘本、原创视频等。",
-    "subjects": ["环境与能源"],
-    "tags": ["sjtu", "电气工程学院 / 电院相关单位", "offline"],
+    "subjects": [
+      "环境与能源"
+    ],
+    "tags": [
+      "环境与能源",
+      "能源互联网",
+      "绿色电力",
+      "参访",
+      "课程",
+      "实验",
+      "科学探究",
+      "前沿视野"
+    ],
     "deliveryMode": "offline",
     "organizer": "电气工程学院 / 电院相关单位",
     "schedule": "常设；具体参观或活动按当年通知",
     "location": "原文未注明具体地点",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "待确认预约方式、散客/团队接待及2026活动安排。"
+    "sourceNote": "待确认预约方式、散客/团队接待及2026活动安排。",
+    "majorTopics": [
+      "环境与能源"
+    ],
+    "knowledgePoints": [
+      "能源互联网",
+      "绿色电力"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访",
+      "课程",
+      "实验"
+    ],
+    "coreLearningActions": [
+      "观看"
+    ],
+    "supportedLearningGoals": [
+      "科学探究",
+      "前沿视野"
+    ]
   },
   {
     "id": "ai-31",
     "title": "“科普青少年，AI创未来”人工智能科普活动",
     "description": "面向青少年及家长，围绕“AI在交大，智创未来”人工智能展，含AI展品讲解、校园参观及移动充电交互式无人系统、AI数字人、多语种智能硬件交互展示。",
-    "subjects": ["人工智能与计算"],
-    "tags": ["sjtu", "自动化与感知学院 / 电院自动化系相关实验室", "offline"],
+    "subjects": [
+      "人工智能与计算"
+    ],
+    "tags": [
+      "人工智能与计算",
+      "人工智能",
+      "数字人",
+      "参访",
+      "讲座",
+      "科学探究",
+      "前沿视野"
+    ],
     "deliveryMode": "offline",
     "organizer": "自动化与感知学院 / 电院自动化系相关实验室",
-    "schedule": "2023年7月活动记录；是否固定开展待确认",
+    "schedule": "2023年7月活动记录；具体安排以主办方通知为准",
     "location": "原文未注明具体地点",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "需确认当前是否仍有同类对外科普安排。"
+    "sourceNote": "需确认当前是否仍有同类对外科普安排。",
+    "majorTopics": [
+      "人工智能与计算"
+    ],
+    "knowledgePoints": [
+      "人工智能",
+      "数字人"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访",
+      "讲座"
+    ],
+    "coreLearningActions": [
+      "观看",
+      "观察",
+      "操作"
+    ],
+    "supportedLearningGoals": [
+      "科学探究",
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-32",
     "title": "上海交通大学网络空间安全实践工作站",
     "description": "面向青少年学员的网络空间安全实践工作站；通过学校推荐及学生自荐等方式，每年面向上海市在籍高中生招收学员。",
-    "subjects": ["人工智能与计算"],
-    "tags": ["sjtu", "计算机学院（网络空间安全学院、密码学院）/ 电院网安相关单位", "offline"],
+    "subjects": [
+      "人工智能与计算"
+    ],
+    "tags": [
+      "人工智能与计算",
+      "网络安全",
+      "项目",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "计算机学院（网络空间安全学院、密码学院）/ 电院网安相关单位",
     "schedule": "持续开展：官网有2024级、2025级开学典礼新闻",
     "location": "原文未注明地点",
     "sourceUrls": [],
     "availabilityStatus": "source-provided",
-    "sourceNote": "需进一步确认活动地点与具体内容。"
+    "sourceNote": "需进一步确认活动地点与具体内容。",
+    "majorTopics": [
+      "人工智能与计算"
+    ],
+    "knowledgePoints": [
+      "网络安全"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "项目"
+    ],
+    "coreLearningActions": [
+      "操作"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "sjtu-activity-33",
     "title": "上海交通大学生态环境科普基地",
     "description": "展厅约1200平方米，涵盖展览教育、科技培训、学术交流、实践教育；展示鱼菜共生、滴灌、热带雨林、太阳能钙钛矿、电废资源化、生物炭等。",
-    "subjects": ["生命科学", "环境与能源"],
-    "tags": ["sjtu", "环境科学与工程学院", "offline"],
+    "subjects": [
+      "生命科学",
+      "环境与能源"
+    ],
+    "tags": [
+      "生命科学",
+      "环境与能源",
+      "太阳能钙钛矿",
+      "鱼菜共生",
+      "滴灌",
+      "参访",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "环境科学与工程学院",
     "schedule": "官网说明全年可开放300天",
     "location": "威达楼",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "待确认当前预约方式、开放对象和校外团队接待。"
+    "sourceNote": "待确认当前预约方式、开放对象和校外团队接待。",
+    "majorTopics": [
+      "生命科学",
+      "环境与能源"
+    ],
+    "knowledgePoints": [
+      "太阳能钙钛矿",
+      "鱼菜共生",
+      "滴灌"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访"
+    ],
+    "coreLearningActions": [
+      "观看",
+      "观察",
+      "提问"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "sjtu-activity-34",
     "title": "习近平生态文明思想微展馆",
     "description": "围绕《习近平生态文明思想学习纲要》设置“引言、足迹、思想、实践、交流”等板块。",
-    "subjects": ["环境与能源"],
-    "tags": ["sjtu", "环境科学与工程学院", "offline"],
+    "subjects": [
+      "环境与能源"
+    ],
+    "tags": [
+      "环境与能源",
+      "生态文明",
+      "参访",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "环境科学与工程学院",
     "schedule": "2024年揭牌/开放相关报道",
     "location": "绿色环境楼二楼",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "待确认是否面向校外公众开放。"
+    "sourceNote": "待确认是否面向校外公众开放。",
+    "majorTopics": [
+      "环境与能源"
+    ],
+    "knowledgePoints": [
+      "生态文明"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访"
+    ],
+    "coreLearningActions": [
+      "观察",
+      "提问"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "sjtu-activity-35",
     "title": "“海菜花开”主题微展馆",
     "description": "展示孔海南团队洱海治理历程与成果，融合影像、实物和艺术表达，定位为科普、校地交流与精神传承平台。",
-    "subjects": ["综合科普"],
-    "tags": ["sjtu", "环境科学与工程学院", "offline"],
+    "subjects": [
+      "综合科普"
+    ],
+    "tags": [
+      "综合科普",
+      "参访",
+      "科学探究",
+      "跨学科连接"
+    ],
     "deliveryMode": "offline",
     "organizer": "环境科学与工程学院",
     "schedule": "2026.4.7揭牌",
     "location": "原文未注明具体地点",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "较新项目，待确认开放对象和预约方式。"
+    "sourceNote": "较新项目，待确认开放对象和预约方式。",
+    "majorTopics": [
+      "综合科普"
+    ],
+    "knowledgePoints": [
+      "综合科普"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访"
+    ],
+    "coreLearningActions": [
+      "观看",
+      "观察",
+      "提问"
+    ],
+    "supportedLearningGoals": [
+      "科学探究",
+      "跨学科连接"
+    ]
   },
   {
     "id": "sjtu-activity-36",
     "title": "“走近微纳、体验未来”神奇“微纳之旅”开放日",
     "description": "曾向全市中小学生开放，含微纳科普讲座、净化室系统参观、显微镜/扫描电镜体验、趣味问答和科研成果展示。",
-    "subjects": ["化学", "人工智能与计算"],
-    "tags": ["sjtu", "集成电路学院（信息与电子工程学院）/ AEMD平台", "offline"],
+    "subjects": [
+      "化学",
+      "工程"
+    ],
+    "tags": [
+      "化学",
+      "工程",
+      "微纳科技",
+      "显微观察",
+      "参访",
+      "讲座",
+      "科学探究",
+      "前沿视野"
+    ],
     "deliveryMode": "offline",
     "organizer": "集成电路学院（信息与电子工程学院）/ AEMD平台",
     "schedule": "2019年上海科技节活动；当时提出计划未来每年举办",
     "location": "AEMD平台（原文未注明更具体地点）",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "资料较早，不能视为当前固定开放，需确认。"
+    "sourceNote": "资料较早，不能视为当前固定开放，需确认。",
+    "majorTopics": [
+      "化学",
+      "工程"
+    ],
+    "knowledgePoints": [
+      "微纳科技",
+      "显微观察"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访",
+      "讲座"
+    ],
+    "coreLearningActions": [
+      "观看",
+      "观察",
+      "提问"
+    ],
+    "supportedLearningGoals": [
+      "科学探究",
+      "前沿视野"
+    ]
   },
   {
     "id": "2-37",
     "title": "“雪龙2”号极地科考船实地参观考察与极地科普讲座",
     "description": "组织上海市中小学生参观，由科考船相关人员讲解破冰能力、科研装备和极地科考发展。",
-    "subjects": ["综合科普"],
-    "tags": ["sjtu", "海洋学院 / 上海市极地前沿科学研究基地", "offline"],
+    "subjects": [
+      "海洋与极地科学"
+    ],
+    "tags": [
+      "海洋与极地科学",
+      "极地科学",
+      "参访",
+      "讲座",
+      "科学探究",
+      "前沿视野"
+    ],
     "deliveryMode": "offline",
     "organizer": "海洋学院 / 上海市极地前沿科学研究基地",
     "schedule": "2025年10月报道；项目组织型、非定期",
     "location": "“雪龙2”号极地科考船（原文未注明活动港口）",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "待确认是否有固定报名方式，或仅限合作学校组织。"
+    "sourceNote": "待确认是否有固定报名方式，或仅限合作学校组织。",
+    "majorTopics": [
+      "海洋与极地科学"
+    ],
+    "knowledgePoints": [
+      "极地科学"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访",
+      "讲座"
+    ],
+    "coreLearningActions": [
+      "观看",
+      "观察"
+    ],
+    "supportedLearningGoals": [
+      "科学探究",
+      "前沿视野"
+    ]
   },
   {
     "id": "x-38",
     "title": "“风景园林+X”公开讲座",
     "description": "设计学院风景园林系学术品牌；包含园艺科普课程设计与教具开发等主题，官网说明面向公众开放。",
-    "subjects": ["设计与自然教育"],
-    "tags": ["sjtu", "设计学院", "online"],
+    "subjects": [
+      "设计与自然教育"
+    ],
+    "tags": [
+      "设计与自然教育",
+      "讲座",
+      "课程",
+      "项目",
+      "工程设计"
+    ],
     "deliveryMode": "online",
     "organizer": "设计学院",
     "schedule": "系列讲座，不定期",
     "location": "部分内容通过B站、微博等平台传播",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "待确认具体场次与公开回放链接。"
+    "sourceNote": "待确认具体场次与公开回放链接。",
+    "majorTopics": [
+      "设计与自然教育"
+    ],
+    "knowledgePoints": [
+      "设计与自然教育"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线上",
+    "activityFormats": [
+      "讲座",
+      "课程",
+      "项目"
+    ],
+    "coreLearningActions": [
+      "观看",
+      "设计"
+    ],
+    "supportedLearningGoals": [
+      "工程设计"
+    ]
   },
   {
     "id": "2025-39",
     "title": "2025上海国际花展学院参与项目",
     "description": "包括Brain Garden/脑迷宫、IRIS CAFE、前滩友城公园更新、“松果”感知花园、“蝶变·思源”蝴蝶花园等；融合自然教育、景观设计、脑科学/心理学体验。",
-    "subjects": ["人工智能与计算", "设计与自然教育"],
-    "tags": ["sjtu", "设计学院", "offline"],
+    "subjects": [
+      "人工智能与计算",
+      "设计与自然教育"
+    ],
+    "tags": [
+      "人工智能与计算",
+      "设计与自然教育",
+      "人工智能",
+      "景观设计",
+      "项目",
+      "工程设计",
+      "跨学科连接"
+    ],
     "deliveryMode": "offline",
     "organizer": "设计学院",
     "schedule": "2025上海国际花展期间；部分项目有固定展期",
     "location": "部分为城市公共空间，如前滩友城公园",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "待确认是否无需预约及是否属于学院长期科普。"
+    "sourceNote": "待确认是否无需预约及是否属于学院长期科普。",
+    "majorTopics": [
+      "人工智能与计算",
+      "设计与自然教育"
+    ],
+    "knowledgePoints": [
+      "人工智能",
+      "景观设计"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "项目"
+    ],
+    "coreLearningActions": [
+      "操作",
+      "设计"
+    ],
+    "supportedLearningGoals": [
+      "工程设计",
+      "跨学科连接"
+    ]
   },
   {
     "id": "sjtu-activity-40",
     "title": "“城市自然景观感知与健康”沙龙暨现场自然疗愈展览与体验",
     "description": "使用实时脑电监测技术，引导市民进行沉浸式大脑探索，面向市民的公众科普体验。",
-    "subjects": ["设计与自然教育"],
-    "tags": ["sjtu", "设计学院", "offline"],
+    "subjects": [
+      "设计与自然教育"
+    ],
+    "tags": [
+      "设计与自然教育",
+      "景观设计",
+      "自然疗愈",
+      "脑电监测",
+      "参访",
+      "讲座",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "设计学院",
     "schedule": "2025年5月",
     "location": "思南公馆旁",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "待确认是否持续举办。"
+    "sourceNote": "待确认是否持续举办。",
+    "majorTopics": [
+      "设计与自然教育"
+    ],
+    "knowledgePoints": [
+      "景观设计",
+      "自然疗愈",
+      "脑电监测"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访",
+      "讲座"
+    ],
+    "coreLearningActions": [
+      "操作",
+      "测量"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "sjtu-activity-41",
     "title": "李政道图书馆展区与科普教育基地",
     "description": "“五馆合一”（图书馆、博物馆、档案馆、科技馆、艺术馆）；2018年获批上海市科普教育基地。展区向社会免费开放，散客现场登记，10人及以上团队需提前预约。",
-    "subjects": ["综合科普"],
-    "tags": ["sjtu", "李政道图书馆", "offline"],
+    "subjects": [
+      "综合科普"
+    ],
+    "tags": [
+      "综合科普",
+      "参访",
+      "科学探究"
+    ],
     "deliveryMode": "offline",
     "organizer": "李政道图书馆",
     "schedule": "每周二至周日9:00–17:00；16:30停止入馆；周一关闭，节假日另行公告",
     "location": "李政道图书馆",
     "sourceUrls": [],
     "availabilityStatus": "source-provided",
-    "sourceNote": "原文未提供额外备注。"
+    "sourceNote": "已纳入项目确认资源库。",
+    "majorTopics": [
+      "综合科普"
+    ],
+    "knowledgePoints": [
+      "综合科普"
+    ],
+    "difficulty": "beginner",
+    "difficultyLabel": "入门",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访"
+    ],
+    "coreLearningActions": [
+      "观察"
+    ],
+    "supportedLearningGoals": [
+      "科学探究"
+    ]
   },
   {
     "id": "sjtu-activity-42",
     "title": "校外人员预约入馆查找资料和学习",
     "description": "可接待校内外有组织的预约调研，或校外读者入馆查找资料和学习；主馆侧重理工生医农，包玉刚图书馆侧重人文社科。",
-    "subjects": ["综合科普"],
-    "tags": ["sjtu", "图书馆主馆、包玉刚图书馆", "offline"],
+    "subjects": [
+      "综合科普"
+    ],
+    "tags": [
+      "综合科普",
+      "参访",
+      "前沿视野"
+    ],
     "deliveryMode": "offline",
     "organizer": "图书馆主馆、包玉刚图书馆",
     "schedule": "每日8:30–16:30；具体按图书馆最新通知",
     "location": "闵行校区主馆、包玉刚图书馆",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "并非STEM专门项目，原文标注待确认。"
+    "sourceNote": "并非STEM专门项目，原文标注待确认。",
+    "majorTopics": [
+      "综合科普"
+    ],
+    "knowledgePoints": [
+      "综合科普"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访"
+    ],
+    "coreLearningActions": [
+      "观看"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   },
   {
     "id": "sjtu-activity-43",
     "title": "文博楼校史博物馆、交大博物馆",
     "description": "校园文化教育资源，可通过官方渠道预约。",
-    "subjects": ["综合科普"],
-    "tags": ["sjtu", "文博楼 / 档案文博管理中心", "offline"],
+    "subjects": [
+      "综合科普"
+    ],
+    "tags": [
+      "综合科普",
+      "参访",
+      "前沿视野"
+    ],
     "deliveryMode": "offline",
     "organizer": "文博楼 / 档案文博管理中心",
     "schedule": "每周二至周日9:00–17:00；16:30停止入馆；寒暑假和法定节假日另行通知",
     "location": "文博楼三楼（新校史博物馆）；文博楼一楼（交大博物馆）",
     "sourceUrls": [],
     "availabilityStatus": "requires-confirmation",
-    "sourceNote": "偏校史与文博，非纯STEM项目；原文标注待确认。"
+    "sourceNote": "偏校史与文博，非纯STEM项目；原文标注待确认。",
+    "majorTopics": [
+      "综合科普"
+    ],
+    "knowledgePoints": [
+      "综合科普"
+    ],
+    "difficulty": "basic",
+    "difficultyLabel": "基础",
+    "prerequisiteRequirement": "none",
+    "prerequisiteRequirementLabel": "无",
+    "prerequisiteKnowledge": [
+      "无"
+    ],
+    "deliveryModeLabel": "线下",
+    "activityFormats": [
+      "参访"
+    ],
+    "coreLearningActions": [
+      "观看"
+    ],
+    "supportedLearningGoals": [
+      "前沿视野"
+    ]
   }
 ]

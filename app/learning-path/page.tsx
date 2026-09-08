@@ -2,14 +2,12 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   Atom,
   BookOpen,
-  CheckCircle2,
-  Clock3,
   Cpu,
   Database,
   ExternalLink,
@@ -19,11 +17,14 @@ import {
   RefreshCw,
   Rocket,
   Route as RouteIcon,
-  ShieldCheck,
   Sparkles,
   Target,
 } from 'lucide-react';
-import type { FinalLearningPath, LearnerProfile, PathStage } from '@/lib/learning-path/workflow';
+import type { LearnerProfile } from '@/lib/learning-path/workflow';
+import type {
+  LearningPathViewModel,
+  PathStageViewModel,
+} from '@/lib/learning-path/resource-matching';
 import { getCurrentModelConfig } from '@/lib/utils/model-config';
 import { LearningCompanion } from '@/components/learning-path/learning-companion';
 import { VideoPack } from '@/components/learning-path/video-pack';
@@ -44,43 +45,46 @@ interface LearningPathRequest {
 }
 
 interface LearningPathMetadata {
+  version: number;
+  contract: string;
+  skillGoalCount: number;
   resourceCount: number;
   matchedNodeCount: number;
   generatedNodeCount: number;
+  hiddenReviewCount: number;
 }
 
 interface LearningPathResponse {
   success: boolean;
-  finalPath?: FinalLearningPath;
+  finalPath?: LearningPathViewModel;
   metadata?: LearningPathMetadata;
   error?: string;
   details?: string;
 }
 
 interface CachedLearningPath {
+  cacheVersion: 3;
   requirement: string;
-  finalPath: FinalLearningPath;
+  finalPath: LearningPathViewModel;
   metadata: LearningPathMetadata | null;
 }
 
 const LOADING_MESSAGES = [
-  '正在分析你的年龄、学科与学习目标…',
-  '正在铺设循序渐进的学习路线…',
-  '正在从上海交通大学资源目录中寻找合适内容…',
-  '正在为每一站准备活动与完成标准…',
-  '正在进行最后的安全与可行性检查…',
+  '正在从九类固定能力中选择技能目标…',
+  '正在检查技能前置关系与能力跨度…',
+  '正在进行多角度内部评审与修订…',
+  '正在按技能目标匹配上海交通大学资源…',
+  '正在为无资源节点准备独立补充学习包…',
 ];
 
 const stageIcons = [Atom, Cpu, FlaskConical, Rocket];
 
-function StageCard({ stage, index }: { stage: PathStage; index: number }) {
+function StageCard({ stage, index }: { stage: PathStageViewModel; index: number }) {
   const MarkerIcon = stageIcons[index % stageIcons.length];
   const fromCatalog = stage.resources.length > 0;
-  const stageText = [stage.title, stage.objective, ...stage.activities].join(' ');
-  const stageNeedsSafety = /化学|实验室|实验|试剂|反应/.test(stageText);
 
   return (
-    <li id={`stage-${stage.id}`} className={styles.stage} data-tone={index % 4}>
+    <li id={`stage-${stage.stageId}`} className={styles.stage} data-tone={index % 4}>
       <div className={styles.routeMarker} aria-hidden="true">
         <span>{index + 1}</span>
         <MarkerIcon />
@@ -99,50 +103,39 @@ function StageCard({ stage, index }: { stage: PathStage; index: number }) {
                     ? '动手挑战'
                     : '作品冲刺'}
             </p>
-            <h2>{stage.title}</h2>
+            <h2>{stage.skillGoal}</h2>
           </div>
           <span className={styles.stageDuration}>
-            <Clock3 size={15} /> 大约 {stage.estimatedHours}&nbsp;小时
+            <Target size={15} /> 技能目标
           </span>
         </header>
 
-        <p className={styles.objective}>{stage.objective}</p>
-        {stage.prerequisites.length > 0 && (
+        <p className={styles.objective}>{stage.fitReason}</p>
+        {stage.prerequisiteSkillGoals.length > 0 && (
           <p className={styles.prerequisites}>
-            <ArrowRight size={14} aria-hidden="true" /> 完成本阶段前，建议先掌握：
-            {stage.prerequisites.join('、')}
+            <ArrowRight size={14} aria-hidden="true" /> 前置技能：
+            {stage.prerequisiteSkillGoals.join('、')}
           </p>
         )}
 
         <div className={styles.studyGrid}>
           <section className={styles.studySection}>
             <h3>
-              <BookOpen size={17} /> 这一站怎么玩
+              <BookOpen size={17} /> 为什么是这一站
             </h3>
-            <ul className={styles.list}>
-              {stage.activities.map((activity) => (
-                <li key={activity}>{activity}</li>
-              ))}
-            </ul>
+            <p>{stage.fitReason}</p>
           </section>
           <section className={styles.studySection}>
             <h3>
-              <CheckCircle2 size={17} /> 过关挑战
+              <RouteIcon size={17} /> 在路径中的位置
             </h3>
-            <ul className={styles.list}>
-              {stage.evidence.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
+            <p>
+              {stage.prerequisiteSkillGoals.length > 0
+                ? `承接 ${stage.prerequisiteSkillGoals.join('、')}，继续向后续能力递进。`
+                : '这是当前路径的起点，不要求先完成其它技能目标。'}
+            </p>
           </section>
         </div>
-
-        {stageNeedsSafety && (
-          <p className={styles.safetyNotice}>
-            <ShieldCheck size={17} aria-hidden="true" />
-            涉及化学、实验室或器材操作时，须由成人或专业机构现场监管，并遵守场地安全规范。
-          </p>
-        )}
 
         <details className={styles.source}>
           <summary className={styles.sourceHeader}>
@@ -167,11 +160,14 @@ function StageCard({ stage, index }: { stage: PathStage; index: number }) {
                   const requiresConfirmation =
                     resource.availabilityStatus === 'requires-confirmation' ||
                     resource.verificationStatus === 'historical-unverified';
-                  const needsSafety =
-                    stageNeedsSafety ||
-                    /化学|实验室|实验|试剂|反应/.test(
-                      [resource.title, resource.description, ...resource.subjects].join(' '),
-                    );
+                  const needsSafety = /化学|实验室|实验|试剂|反应/.test(
+                    [
+                      resource.title,
+                      resource.description,
+                      ...resource.subjects,
+                      ...resource.activityFormats,
+                    ].join(' '),
+                  );
 
                   return (
                     <article key={resource.id} className={styles.resource}>
@@ -210,6 +206,42 @@ function StageCard({ stage, index }: { stage: PathStage; index: number }) {
 
                       {(resource.organizer || resource.schedule || resource.location) && (
                         <dl className={styles.resourceMeta}>
+                          <div>
+                            <dt>难度</dt>
+                            <dd>{resource.difficultyLabel}</dd>
+                          </div>
+                          <div>
+                            <dt>先修要求</dt>
+                            <dd>{resource.prerequisiteRequirementLabel}</dd>
+                          </div>
+                          <div>
+                            <dt>具体先修</dt>
+                            <dd>{resource.prerequisiteKnowledge.join('、')}</dd>
+                          </div>
+                          <div>
+                            <dt>交付形式</dt>
+                            <dd>{resource.deliveryModeLabel}</dd>
+                          </div>
+                          <div>
+                            <dt>活动形态</dt>
+                            <dd>{resource.activityFormats.join('、')}</dd>
+                          </div>
+                          <div>
+                            <dt>学习动作</dt>
+                            <dd>{resource.coreLearningActions.join('、')}</dd>
+                          </div>
+                          <div>
+                            <dt>大主题</dt>
+                            <dd>{resource.majorTopics.join('、')}</dd>
+                          </div>
+                          <div>
+                            <dt>细分知识点</dt>
+                            <dd>{resource.knowledgePoints.join('、')}</dd>
+                          </div>
+                          <div>
+                            <dt>支持目标</dt>
+                            <dd>{resource.supportedLearningGoals.join('、')}</dd>
+                          </div>
                           {resource.organizer && (
                             <div>
                               <dt>机构</dt>
@@ -258,7 +290,9 @@ function StageCard({ stage, index }: { stage: PathStage; index: number }) {
                 <VideoPack content={stage.generatedContent} />
               </div>
             ) : (
-              <p className={styles.errorMessage}>本阶段暂时没有可用资料，请重新规划学习路径。</p>
+              <p className={styles.errorMessage}>
+                本阶段没有匹配资源，补充学习包暂未生成成功，请重新规划。
+              </p>
             )}
           </div>
         </details>
@@ -269,17 +303,12 @@ function StageCard({ stage, index }: { stage: PathStage; index: number }) {
 
 export default function LearningPathPage() {
   const [request, setRequest] = useState<LearningPathRequest | null>(null);
-  const [path, setPath] = useState<FinalLearningPath | null>(null);
+  const [path, setPath] = useState<LearningPathViewModel | null>(null);
   const [metadata, setMetadata] = useState<LearningPathMetadata | null>(null);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(true);
   const [loadingIndex, setLoadingIndex] = useState(0);
   const hasStartedRef = useRef(false);
-
-  const totalHours = useMemo(
-    () => path?.stages.reduce((sum, stage) => sum + stage.estimatedHours, 0) ?? 0,
-    [path],
-  );
 
   const generatePath = useCallback(async (input: LearningPathRequest) => {
     setIsLoading(true);
@@ -299,7 +328,7 @@ export default function LearningPathPage() {
         body: JSON.stringify({
           profile: input.profile,
           mode: input.mode,
-          reviewMode: 'fast',
+          reviewMode: 'deep',
           ...(model.thinkingConfig ? { thinkingConfig: model.thinkingConfig } : {}),
         }),
       });
@@ -312,6 +341,7 @@ export default function LearningPathPage() {
       sessionStorage.setItem(
         'stemLearningPathResult',
         JSON.stringify({
+          cacheVersion: 3,
           requirement: input.requirement,
           finalPath: data.finalPath,
           metadata: data.metadata ?? null,
@@ -339,7 +369,11 @@ export default function LearningPathPage() {
       const cachedRaw = sessionStorage.getItem('stemLearningPathResult');
       if (cachedRaw) {
         const cached = JSON.parse(cachedRaw) as CachedLearningPath;
-        if (cached.requirement === parsed.requirement && cached.finalPath?.stages?.length) {
+        if (
+          cached.cacheVersion === 3 &&
+          cached.requirement === parsed.requirement &&
+          cached.finalPath?.stages?.length
+        ) {
           setPath(cached.finalPath);
           setMetadata(cached.metadata);
           setIsLoading(false);
@@ -438,9 +472,9 @@ export default function LearningPathPage() {
 
             <dl className={styles.facts}>
               {[
-                { value: path.stages.length, label: '学习站点' },
-                { value: totalHours, label: '预计小时' },
-                { value: metadata?.matchedNodeCount ?? 0, label: '资源匹配' },
+                { value: path.stages.length, label: '技能目标' },
+                { value: metadata?.hiddenReviewCount ?? 0, label: '内部评审' },
+                { value: metadata?.matchedNodeCount ?? 0, label: '资源覆盖' },
                 { value: metadata?.generatedNodeCount ?? 0, label: '补充学习包' },
               ].map((item) => (
                 <div key={item.label}>
@@ -477,12 +511,12 @@ export default function LearningPathPage() {
               {path.stages.map((stage, index) => {
                 const NavigatorIcon = stageIcons[index % stageIcons.length];
                 return (
-                  <li key={stage.id}>
-                    <a href={`#stage-${stage.id}`}>
+                  <li key={stage.stageId}>
+                    <a href={`#stage-${stage.stageId}`}>
                       <span className={styles.navigatorNumber}>0{index + 1}</span>
                       <NavigatorIcon aria-hidden="true" />
-                      <strong>{stage.title}</strong>
-                      <small>{stage.objective}</small>
+                      <strong>{stage.skillGoal}</strong>
+                      <small>{stage.fitReason}</small>
                       <ArrowRight aria-hidden="true" />
                     </a>
                   </li>
@@ -506,7 +540,7 @@ export default function LearningPathPage() {
 
           <ol className={styles.stages}>
             {path.stages.map((stage, index) => (
-              <StageCard key={stage.id} stage={stage} index={index} />
+              <StageCard key={stage.stageId} stage={stage} index={index} />
             ))}
           </ol>
 

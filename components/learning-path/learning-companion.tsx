@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { Bot, Loader2, MessageCircle, Send, X } from 'lucide-react';
-import type { FinalLearningPath } from '@/lib/learning-path/workflow';
+import type { LearningPathViewModel } from '@/lib/learning-path/resource-matching';
 import { getCurrentModelConfig } from '@/lib/utils/model-config';
 import styles from '@/app/learning-path/learning-path.module.css';
 
@@ -16,12 +16,12 @@ const greeting: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
   content:
-    '嗨，我是你的 STEM 探索伙伴。你可以问我当前节点哪里没懂、为什么要这样学，或者请我陪你完成一个小练习。',
+    '嗨，我是你的 STEM 探索伙伴。你可以问我当前技能目标为什么这样安排，或请我结合这一站的资源陪你继续探索。',
 };
 
-export function LearningCompanion({ path }: { path: FinalLearningPath }) {
+export function LearningCompanion({ path }: { path: LearningPathViewModel }) {
   const [open, setOpen] = useState(false);
-  const [stageId, setStageId] = useState(path.stages[0]?.id ?? '');
+  const [stageId, setStageId] = useState(path.stages[0]?.stageId ?? '');
   const [messages, setMessages] = useState<ChatMessage[]>([greeting]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -161,8 +161,8 @@ export function LearningCompanion({ path }: { path: FinalLearningPath }) {
             className={styles.stageSelect}
           >
             {path.stages.map((stage, index) => (
-              <option key={stage.id} value={stage.id}>
-                第 {index + 1} 章 · {stage.title}
+              <option key={stage.stageId} value={stage.stageId}>
+                第 {index + 1} 章 · {stage.skillGoal}
               </option>
             ))}
           </select>
@@ -197,7 +197,7 @@ export function LearningCompanion({ path }: { path: FinalLearningPath }) {
             }}
             rows={1}
             aria-label="给学习同伴发送消息"
-            placeholder="询问当前章节，或请它出一道练习…"
+            placeholder="询问当前技能目标或配套资源…"
           />
           <button
             type="submit"

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { Check, Clapperboard, Copy, Loader2, Play, Video } from 'lucide-react';
-import type { GeneratedNodeContent } from '@/lib/learning-path/workflow';
+import type { GeneratedNodeContent } from '@/lib/learning-path/resource-matching';
 import { useSettingsStore } from '@/lib/store/settings';
 import styles from '@/app/learning-path/learning-path.module.css';
 
